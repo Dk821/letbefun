@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
+import Menu from './Menu.jsx'
 
 const ROUNDS = 10
 const hex = (c) => '#' + c.map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase()
@@ -64,35 +65,11 @@ export default function ColorGuessing() {
 
   if (!state)
     return (
-      <div className="mx-auto max-w-xl space-y-5">
-        <fieldset>
-          <legend className="mb-2 font-semibold">Mode</legend>
-          <div className="flex flex-wrap gap-2">
-            <button className="chip" aria-pressed={mode === 'code'} onClick={() => setMode('code')}>See color → pick code</button>
-            <button className="chip" aria-pressed={mode === 'color'} onClick={() => setMode('color')}>See code → pick color</button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-2 font-semibold">Code format</legend>
-          <div className="flex gap-2">
-            {['hex', 'rgb'].map((f) => <button key={f} className="chip uppercase" aria-pressed={fmt === f} onClick={() => setFmt(f)}>{f}</button>)}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-2 font-semibold">Choices per round</legend>
-          <div className="flex flex-wrap gap-2">
-            {CHOICES.map((n) => <button key={n} className="chip" aria-pressed={choiceCount === n} onClick={() => setChoiceCount(n)}>{n} options</button>)}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-2 font-semibold">Difficulty</legend>
-          <div className="flex flex-wrap gap-2">
-            {Object.keys(DIFF).map((d) => <button key={d} className="chip capitalize" aria-pressed={diff === d} onClick={() => setDiff(d)}>{d}</button>)}
-          </div>
-        </fieldset>
-        <button className="btn btn-primary" onClick={start}>Start {ROUNDS} rounds</button>
-        <p className="text-sm text-muted">Best score: {best ?? '—'} / {ROUNDS}</p>
-      </div>
+      <Menu
+        mode={mode} setMode={setMode} fmt={fmt} setFmt={setFmt}
+        choiceCount={choiceCount} setChoiceCount={setChoiceCount} choices={CHOICES}
+        diff={diff} setDiff={setDiff} rounds={ROUNDS} best={best} onStart={start}
+      />
     )
 
   if (finished)
@@ -102,7 +79,7 @@ export default function ColorGuessing() {
         <h2 id="color-guess-score" className="mt-2 text-3xl font-bold">{state.score} / {ROUNDS}</h2>
         <p className="text-muted">Best: {best} / {ROUNDS}</p>
         <div className="mt-5 flex justify-center gap-2">
-          <button className="btn btn-primary" onClick={start}>Play again</button>
+          <button className="btn btn-primary !shadow-none" onClick={start}>Play again</button>
           <button className="btn" onClick={() => setState(null)}>Settings</button>
         </div>
       </div>
@@ -147,7 +124,7 @@ export default function ColorGuessing() {
         {state.picked && (
           <div className="flex items-center gap-3">
             <p className="font-semibold">{hex(state.picked) === hex(a) ? 'Correct!' : `Nope — it was ${fmtFn(a)}`}</p>
-            <button className="btn btn-primary btn-sm" onClick={next} autoFocus>{state.i + 1 >= ROUNDS ? 'See result' : 'Next'}</button>
+            <button className="btn btn-primary btn-sm !shadow-none" onClick={next} autoFocus>{state.i + 1 >= ROUNDS ? 'See result' : 'Next'}</button>
           </div>
         )}
       </div>
