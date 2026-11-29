@@ -10,8 +10,8 @@ export const FOOTER_LINKS = [
 export const ABOUT = [
   'letbe.fun is a small, hand-built collection of interactive toys, puzzles and thought experiments. Each one is meant to be played in a few minutes and to leave you slightly more curious than before.',
   'It is a static website. There is no server, no database, no account system, and only visitor analytics (Vercel Web Analytics and Google Analytics). Your scores, favorites and saved games live in your browser\'s own storage, and you can wipe them from Settings at any time.',
-  'Every game, illustration and dataset here was created for this project. Science-flavored games (like the asteroid lab and the scale of the universe) are simplified for education, so please treat their numbers as approximations.',
-  'Built with React, Vite, Tailwind CSS, Framer Motion and Three.js.',
+  'Every game, illustration and dataset here was created for this project. Science-flavored games (like the deep sea descent and the scale of the universe) are simplified for education, so please treat their numbers as approximations.',
+  'Built with React, Vite, Tailwind CSS and Framer Motion.',
 ]
 
 // Each block is a heading, a list, or a paragraph (with an optional bold lead-in).
@@ -54,7 +54,7 @@ export const TERMS = [
 export const DISCLAIMER = [
   { text: 'letbe.fun is an entertainment site. Nothing on it is professional, financial, scientific, security or ethical advice.' },
   { id: 'disclaimer-simulations', heading: 'Simulations and facts' },
-  { text: 'Science-themed experiences, such as the asteroid impact lab, the deep sea descent and the scale of the universe, are simplified for education. Treat their numbers and facts as approximations.' },
+  { text: 'Science-themed experiences, such as the deep sea descent and the scale of the universe, are simplified for education. Treat their numbers and facts as approximations.' },
   { id: 'disclaimer-fiction', heading: 'Fictional content' },
   { text: 'The money in Spend the Fortune is fictional and its prices are rounded and approximate. The scenarios in Trolley Problems are fictional.' },
   { id: 'disclaimer-passwords', heading: 'Passwords' },

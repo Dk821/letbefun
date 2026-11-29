@@ -2,7 +2,7 @@
 
 _Last updated: 2026-11-28_
 
-A static, frontend-only site with 32 browser mini-games. No backend, no accounts, no environment variables.
+A static, frontend-only site with 31 browser mini-games. No backend, no accounts, no environment variables.
 Production domain: `https://www.letbe.fun` (made by madgen.space).
 
 ---
@@ -16,7 +16,6 @@ Production domain: `https://www.letbe.fun` (made by madgen.space).
 | Routing | React Router 7 |
 | Styling | Tailwind CSS 4, `src/styles/index.css`, `src/styles/mobile.css` |
 | Animation | Framer Motion |
-| 3D | Three.js (asteroid game only) |
 | Icons | Lucide React |
 | Analytics | Google Tag Manager (`GTM-PMBRK3CS`), Vercel Web Analytics |
 | Hosting | Vercel |
@@ -160,7 +159,6 @@ Each entry has `path`, `title`, `description`, `keywords`, `noindex`, `url` and 
 | `games/DeepSea/data.js` | Ocean facts and zones |
 | `games/ScaleOfUniverse/data.js` | Objects by size |
 | `games/PerfectCircle/score.js` | Circle scoring |
-| `games/AsteroidSimulator/physics.js`, `planet.js`, `Globe3D.jsx` | Impact model, procedural planet, 3D globe |
 | `games/SpaceImpact/data/` | Modes, difficulties, enemy and boss types, weapons |
 | `games/SpaceImpact/engine/` | Canvas game engine (no React), drawing and synthesized audio |
 | `games/SpaceImpact/components/` | Canvas, HUD, touch controls and screens |
@@ -213,7 +211,7 @@ All player data stays in the visitor's browser.
 | `space-impact` | `bests`, `stats` (played, destroyed, bestTime, bosses), `difficulty` |
 | `brick-breaker` | `bests` (per mode), `stats` (played, highestLevel, bricks, powerups, time), `difficulty`, `control` |
 
-`asteroid-impact` and `dice-and-coin` save no game data.
+`dice-and-coin` saves no game data.
 
 ### IndexedDB
 

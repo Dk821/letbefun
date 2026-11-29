@@ -2,7 +2,7 @@
 
 _Last updated: 2026-11-23 — rebranded to letbe.fun (dark-first theme, new hero, logo assets)_
 
-Frontend-only mini-games platform (React + Vite + Tailwind v4 + Framer Motion + Three.js). No backend, no accounts, no required external APIs.
+Frontend-only mini-games platform (React + Vite + Tailwind v4 + Framer Motion). No backend, no accounts, no required external APIs.
 
 ---
 
@@ -15,7 +15,7 @@ Frontend-only mini-games platform (React + Vite + Tailwind v4 + Framer Motion + 
 | 3 | All 15 games implemented and playable | ✅ Done |
 | 4 | Local persistence (LocalStorage + IndexedDB), favorites, recently played | ✅ Done |
 | 5 | Responsive layouts + basic accessibility | ✅ Done (automated audit not yet run) |
-| 6 | Performance: lazy routes, lazy games, Three.js isolated chunk | ✅ Done |
+| 6 | Performance: lazy routes, lazy games | ✅ Done |
 | 7 | Testing (headless Chrome smoke tests: all routes + all games, dev & prod builds) | ✅ Done (no real-device / cross-browser testing) |
 | 8 | `npm run build` passes | ✅ Done |
 | 9 | README + Vercel config | ✅ Done |
@@ -89,9 +89,7 @@ Nothing sensitive is stored. Passwords typed in the Password Gauntlet are never 
 | Purchasable items | `src/games/SpendMoney/items.js` | 24 items, $100B fortune |
 | Trolley scenarios | `src/games/TrolleyDilemma/scenarios.js` | 12 fictional scenarios |
 | Deep sea facts + zones | `src/games/DeepSea/data.js` | 41 facts, 5 zones, pressure/temperature/sunlight estimates, max depth 10,935 m |
-| Universe objects | `src/games/ScaleOfUniverse/data.js` | 26 objects, 1.6e-35 m to 8.8e26 m |
-| Asteroid physics + materials | `src/games/AsteroidSimulator/physics.js` | Simplified impact model, 3 materials |
-| Procedural planet | `src/games/AsteroidSimulator/planet.js` | Noise-generated fictional planet "Terra" |
+| Universe objects | `src/games/ScaleOfUniverse/data.js` | 59 objects in 8 categories with descriptions, 1.6e-35 m to 8.8e26 m |
 
 ---
 
@@ -104,7 +102,6 @@ Nothing sensitive is stored. Passwords typed in the Password Gauntlet are never 
 | 3 | Spend the Fortune `/games/spend-the-fortune` | `SpendMoney` | Live balance, buy/sell, type quantity, buy max, receipt, reset | Quantities |
 | 4 | Perfect Circle `/games/perfect-circle` | `PerfectCircle` | Canvas pointer drawing, radial-variance score, closure/coverage checks, best-fit overlay | Best score |
 | 5 | Deep Sea Descent `/games/deep-sea` | `DeepSea` | Depth-colored gradient, creatures, facts, depth meter, darkness overlay | Deepest depth |
-| 6 | Asteroid Impact Lab `/games/asteroid-impact` | `AsteroidSimulator` | Three.js globe (lazy chunk), click to aim, presets, size/speed/angle/material, energy, crater, blast radii, quake, frequency; 2D map fallback without WebGL; labelled as approximate | None |
 | 7 | Trolley Problems `/games/trolley-dilemma` | `TrolleyDilemma` | 12 scenarios, per-scenario local stats, tendency summary | Choice tallies |
 | 8 | Scale of Everything `/games/scale-of-the-universe` | `ScaleOfUniverse` | SVG zoom, wheel/slider/keys, jump-to list, scale bar | Zoom level |
 | 9 | Coin Clicker `/games/money-clicker` | `MoneyClicker` | Click/Space, 6 upgrades, auto income, pause, autosave, reset | Full save |
@@ -122,7 +119,7 @@ Nothing sensitive is stored. Passwords typed in the Password Gauntlet are never 
 Headless Chrome (Playwright) against the dev server and the production preview:
 - All 10 page routes load without console errors.
 - All 15 games start and respond to scripted interaction.
-- Deeper flows verified: asteroid presets + globe click/drag, typing finish, memory board, custom recipe persisting after reload, scale wheel/slider extremes, deep-sea bottom, clicker save and reload, favorites round trip, Restart.
+- Deeper flows verified: typing finish, memory board, custom recipe persisting after reload, scale wheel/slider extremes, deep-sea bottom, clicker save and reload, favorites round trip, Restart.
 
 ### Bugs found and fixed
 1. Vite 8 rejected object-style `manualChunks` → removed (lazy loading already splits the bundle).
@@ -132,7 +129,6 @@ Headless Chrome (Playwright) against the dev server and the production preview:
 
 ### Build output
 - Main bundle ~419 kB (137 kB gzip).
-- Three.js chunk ~543 kB (135 kB gzip), loaded only on the asteroid game.
 - Each other game: 2–13 kB.
 
 ---

@@ -3,7 +3,7 @@
 A frontend-only collection of 15 playable browser mini-games. No backend, no accounts, no required external APIs.
 Everything is stored in the visitor's own browser (LocalStorage + IndexedDB).
 
-**Stack:** React 19 · Vite · JavaScript · Tailwind CSS v4 · Framer Motion · Three.js (asteroid game only) · React Router · Lucide icons.
+**Stack:** React 19 · Vite · JavaScript · Tailwind CSS v4 · Framer Motion · React Router · Lucide icons.
 
 ## Games
 
@@ -14,7 +14,6 @@ Everything is stored in the visitor's own browser (LocalStorage + IndexedDB).
 | `/games/spend-the-fortune` | Spend a fictional $100B with live balance and receipt |
 | `/games/perfect-circle` | Draw a circle on Canvas, scored by radial variance |
 | `/games/deep-sea` | Scroll from surface to the Challenger Deep |
-| `/games/asteroid-impact` | Three.js globe + simplified, clearly-labeled approximate impact model (2D fallback without WebGL) |
 | `/games/trolley-dilemma` | 12 fictional dilemmas; choices tallied locally |
 | `/games/scale-of-the-universe` | SVG zoom across 62 orders of magnitude |
 | `/games/money-clicker` | Incremental game with autosave |
@@ -81,4 +80,3 @@ The production domain is `https://www.letbe.fun`; change `SITE` in `src/data/seo
 
 - Per-page titles, meta tags and JSON-LD are prerendered at build time and kept in sync client-side by `useSeo`. Dev mode shows only default tags in the initial HTML.
 - The only third-party request is Google Fonts. Self-host the fonts to remove it.
-- The asteroid model is a deliberate simplification for education; the planet is procedurally generated, not Earth.

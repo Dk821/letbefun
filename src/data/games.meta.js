@@ -38,13 +38,6 @@ export const GAMES = [
     instructions: ['Scroll (or use the arrow keys) inside the ocean window.', 'The depth meter on the side tracks how far you have gone.', 'Facts and creatures appear at their typical or record depths.', 'Use the zone buttons to jump ahead, and watch pressure, temperature and sunlight change.'],
   },
   {
-    slug: 'asteroid-impact', folder: 'AsteroidSimulator', title: 'Asteroid Impact Lab', emoji: '☄️', color: '#f97316', category: 'Simulation',
-    tagline: 'Pick a rock, a speed and a target. See the aftermath.',
-    description: 'An educational, approximate impact calculator with a 3D globe. Results are rough estimates, not predictions.',
-    minutes: 6, added: '2026-11-10', featured: true,
-    instructions: ['Choose asteroid size, speed, angle and a target location.', 'Press Launch to run the simplified simulation on a stylized planet.', 'Numbers are rough, order-of-magnitude estimates for education only.'],
-  },
-  {
     slug: 'trolley-dilemma', folder: 'TrolleyDilemma', title: 'Trolley Problems', emoji: '🚃', color: '#8b5cf6', category: 'Thought',
     tagline: 'Twelve fictional moral dilemmas. Pick a side.',
     description: 'Make hard (fictional) choices and see what your answers say about your leanings. Choices are saved only on this device.',
@@ -54,9 +47,9 @@ export const GAMES = [
   {
     slug: 'scale-of-the-universe', folder: 'ScaleOfUniverse', title: 'Scale of Everything', emoji: '🔭', color: '#14b8a6', category: 'Thought',
     tagline: 'Zoom from a quark to the observable universe.',
-    description: 'Slide through 62 orders of magnitude and meet objects at every scale.',
+    description: 'Slide through 62 orders of magnitude and meet 59 objects, each with facts and size comparisons.',
     minutes: 5, added: '2026-11-08', featured: true,
-    instructions: ['Drag the slider, use the mouse wheel, or press arrow keys to zoom.', 'Objects appear when they are close to your current scale.', 'Tap an object in the list to jump to it.'],
+    instructions: ['Drag the slider, use the mouse wheel, or press arrow keys to zoom.', 'Objects appear when they are close to your current scale.', 'Tap an object in the list to jump to it.', 'Read about the object in focus, or step to the next smaller or larger one.'],
   },
   {
     slug: 'money-clicker', folder: 'MoneyClicker', title: 'Coin Clicker', emoji: '🪙', color: '#d4a017', category: 'Arcade',

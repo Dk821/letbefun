@@ -30,7 +30,7 @@ export default function Home() {
             {HOME_SUBHEADING}
           </p>
           <p className="mt-3 max-w-xl text-muted">
-            From alchemy and asteroid impacts to the world’s most unreasonable password rules, each one is quick, playful, and built to run in your browser.
+            From alchemy and deep-sea dives to the world’s most unreasonable password rules, each one is quick, playful, and built to run in your browser.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/explore" className="btn btn-primary !px-6 !py-3"><Play size={16} className="fill-current" aria-hidden /> Explore all games <ArrowRight size={16} aria-hidden /></Link>
