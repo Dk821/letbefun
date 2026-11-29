@@ -28,6 +28,7 @@ export const PRIVACY = [
   { id: 'privacy-services', heading: 'Third-party services' },
   { text: 'The site loads fonts from Google Fonts, which may log your IP address as any web request does. It uses Vercel Web Analytics to count anonymous page views without cookies.' },
   { text: 'The site also uses Google Tag Manager to load Google Analytics. Google Analytics sets cookies and collects information such as the pages you visit, your device and browser, and your approximate location. You can block these cookies in your browser settings.', link: { href: 'https://policies.google.com/technologies/partner-sites', label: 'How Google uses this data' } },
+  { text: 'The “Missing Your Favorite Game?” button opens a Google Form. It loads from Google only when you open it, and anything you submit is sent to Google and shared with us.' },
   { id: 'privacy-control', heading: 'Your control' },
   { text: 'Open Settings to export or permanently delete everything stored by this site. Clearing your browser data does the same.' },
 ]

@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ArrowUp, Moon, Sun, Settings } from 'lucide-react'
 import { MotionConfig } from 'framer-motion'
 import { themeStore, useStore } from '../services/storage/index.js'
+import SuggestGame from '../components/SuggestGame.jsx'
 
 function useApplyTheme() {
   const theme = useStore(themeStore)
@@ -79,6 +80,9 @@ export default function MainLayout() {
             ))}
             <Link to="/settings" className="text-muted transition-colors hover:text-ink hover:underline underline-offset-4">Settings</Link>
           </nav>
+          <div className="mt-7">
+            <SuggestGame />
+          </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line pt-6 text-xs text-muted">
             <p>© {new Date().getFullYear()} letbe.fun — made with curiosity.</p>
             <a href="https://madgen.space" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">Made by madgen.space</a>
