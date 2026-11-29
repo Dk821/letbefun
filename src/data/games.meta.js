@@ -33,9 +33,9 @@ export const GAMES = [
   {
     slug: 'deep-sea', folder: 'DeepSea', title: 'Deep Sea Descent', emoji: '🌊', color: '#2563eb', category: 'Thought',
     tagline: 'Scroll down through the ocean, 11 kilometers deep.',
-    description: 'A calm scroll from sunlit shallows to the Challenger Deep with creatures and facts at every depth.',
+    description: 'A calm scroll from sunlit shallows to the Challenger Deep with 41 creatures, records and facts, plus live pressure, temperature and light readings.',
     minutes: 4, added: '2026-11-11', featured: true,
-    instructions: ['Scroll (or use the arrow keys) inside the ocean window.', 'The depth meter on the side tracks how far you have gone.', 'Facts and creatures appear at their typical depths.'],
+    instructions: ['Scroll (or use the arrow keys) inside the ocean window.', 'The depth meter on the side tracks how far you have gone.', 'Facts and creatures appear at their typical or record depths.', 'Use the zone buttons to jump ahead, and watch pressure, temperature and sunlight change.'],
   },
   {
     slug: 'asteroid-impact', folder: 'AsteroidSimulator', title: 'Asteroid Impact Lab', emoji: '☄️', color: '#f97316', category: 'Simulation',
@@ -249,3 +249,7 @@ export const GAMES = [
 ]
 
 export const getMeta = (slug) => GAMES.find((g) => g.slug === slug)
+
+// Icon files in public/game-icons/ are named after the title, e.g. 'Dice & Coin' -> dice-and-coin.webp
+export const iconSrc = (game) =>
+  `/game-icons/${game.title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`

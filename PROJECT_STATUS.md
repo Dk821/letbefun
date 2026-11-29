@@ -88,7 +88,7 @@ Nothing sensitive is stored. Passwords typed in the Password Gauntlet are never 
 | Password rules | `src/games/PasswordChallenge/rules.js` | 14 rules |
 | Purchasable items | `src/games/SpendMoney/items.js` | 24 items, $100B fortune |
 | Trolley scenarios | `src/games/TrolleyDilemma/scenarios.js` | 12 fictional scenarios |
-| Deep sea facts + zones | `src/games/DeepSea/data.js` | 13 facts, 5 zones, max depth 10,935 m |
+| Deep sea facts + zones | `src/games/DeepSea/data.js` | 41 facts, 5 zones, pressure/temperature/sunlight estimates, max depth 10,935 m |
 | Universe objects | `src/games/ScaleOfUniverse/data.js` | 26 objects, 1.6e-35 m to 8.8e26 m |
 | Asteroid physics + materials | `src/games/AsteroidSimulator/physics.js` | Simplified impact model, 3 materials |
 | Procedural planet | `src/games/AsteroidSimulator/planet.js` | Noise-generated fictional planet "Terra" |

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, HelpCircle, Play, RotateCcw, X } from 'lucide-react'
 import { GAMES, getMeta } from '../data/games.meta.js'
 import { GAME_COMPONENTS } from '../games/registry.js'
-import { ErrorBoundary, GameCard, Loader, ShareButton } from '../components/ui.jsx'
+import { ErrorBoundary, GameCard, GameIcon, Loader, ShareButton } from '../components/ui.jsx'
 import { markPlayed } from '../services/storage/index.js'
 import { gameSeo } from '../data/seo.js'
 import { useSeo } from '../hooks/index.js'
@@ -59,7 +59,7 @@ function GameView({ meta }) {
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="grid size-14 place-items-center rounded-2xl text-3xl" style={{ background: `color-mix(in srgb, ${meta.color} 20%, transparent)` }} aria-hidden>
-            {meta.emoji}
+            <GameIcon game={meta} className="size-10" />
           </span>
           <div>
             <h1 id="game-title" className="text-3xl font-extrabold sm:text-4xl">{meta.title}</h1>
@@ -92,7 +92,7 @@ function GameView({ meta }) {
         ) : (
           <div className="fixed inset-0 z-50 flex h-dvh w-screen flex-col bg-bg" style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }} role="dialog" aria-label={meta.title}>
             <div className="flex shrink-0 items-center gap-2 border-b border-line px-3 py-2 sm:px-4">
-              <span className="mr-auto flex min-w-0 items-center gap-2 truncate font-bold"><span aria-hidden>{meta.emoji}</span> {meta.title}</span>
+              <span className="mr-auto flex min-w-0 items-center gap-2 truncate font-bold"><GameIcon game={meta} className="size-6" /> <span className="truncate">{meta.title}</span></span>
               <button className="btn btn-sm" onClick={() => setRunKey((k) => k + 1)}>
                 <RotateCcw size={14} aria-hidden /> <span className="max-sm:sr-only">Restart</span>
               </button>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { GAMES } from '../data/games.meta.js'
 import { PAGES } from '../data/seo.js'
 import { useSeo } from '../hooks/index.js'
+import { GameIcon } from '../components/ui.jsx'
 
 export default function NotFound({ missingGame }) {
   useSeo(PAGES.notFound)
@@ -15,7 +16,7 @@ export default function NotFound({ missingGame }) {
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link to="/explore" className="btn btn-primary">Browse games</Link>
-        <Link to={`/games/${pick.slug}`} className="btn">Surprise me {pick.emoji}</Link>
+        <Link to={`/games/${pick.slug}`} className="btn">Surprise me <GameIcon game={pick} className="size-5" /></Link>
       </div>
     </div>
   )

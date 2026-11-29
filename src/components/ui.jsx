@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, Share2, Check, Loader2, Play, Clock } from 'lucide-react'
 import { favoritesStore, toggleFavorite, useStore } from '../services/storage/index.js'
+import { iconSrc } from '../data/games.meta.js'
 
 export function Loader({ label = 'Loading…' }) {
   return (
@@ -88,6 +89,11 @@ export function ShareButton({ title, text, path, iconOnly = false, className = '
   )
 }
 
+// Decorative: the game title is always written next to the icon.
+export function GameIcon({ game, className = '' }) {
+  return <img src={iconSrc(game)} alt="" width={512} height={512} loading="lazy" decoding="async" draggable={false} className={`shrink-0 ${className}`} />
+}
+
 export function GameCard({ game, index = 0 }) {
   return (
     <motion.div
@@ -106,7 +112,7 @@ export function GameCard({ game, index = 0 }) {
           aria-label={`${game.title}: ${game.tagline}`}
         >
           <div className="feat-banner relative grid h-28 place-items-center sm:h-40 overflow-hidden">
-            <span className="feat-emoji text-5xl sm:text-7xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" aria-hidden>{game.emoji}</span>
+            <GameIcon game={game} className="feat-emoji size-16 sm:size-24 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
             <span className="game-chip feat-chip absolute left-2 top-2 sm:left-4 sm:top-4">{game.category}</span>
             <span className="feat-time absolute bottom-3 right-4 inline-flex max-sm:hidden items-center gap-1.5"><Clock size={13} aria-hidden /> {game.minutes} min</span>
           </div>
