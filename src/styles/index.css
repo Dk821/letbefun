@@ -115,6 +115,14 @@ input[type="range"] { accent-color: var(--game, var(--accent)); width: 100%; }
 .brand-fun { color: var(--violet); }
 .brand-dot { color: var(--brand); }
 
+/* ---- loader ---- */
+.loader-dots { display: flex; gap: .5rem; padding-top: .75rem; }
+.loader-dots i { width: .85rem; height: .85rem; border-radius: .25rem; background: var(--violet); animation: loaderHop .9s ease-in-out infinite; }
+.loader-dots i:nth-child(2) { animation-delay: .15s; }
+.loader-dots i:nth-child(3) { background: var(--brand); animation-delay: .3s; }
+@keyframes loaderHop { 0%, 60%, 100% { transform: translateY(0) rotate(0); opacity: .55; } 30% { transform: translateY(-.75rem) rotate(90deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .loader-dots i { animation: none; opacity: 1; } }
+
 /* ---- game cards (tinted by --game) ---- */
 .game-chip {
   border-radius: 999px; padding: .35rem .95rem; font-size: .85rem; font-weight: 700;

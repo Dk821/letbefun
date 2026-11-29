@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ExternalLink, MessageSquarePlus, X } from 'lucide-react'
+import { Loader } from './ui.jsx'
 
 const FORM_URL = 'https://forms.gle/27cRQdS9e6JRxDii7'
 // Google only allows framing the long URL, not the forms.gle short link.
@@ -8,6 +9,7 @@ const EMBED_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFlBqmWuYashtQVMGoF
 export default function SuggestGame() {
   const ref = useRef(null)
   const [open, setOpen] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   const show = () => {
     setOpen(true)
@@ -17,6 +19,7 @@ export default function SuggestGame() {
   // Runs for the close button, the backdrop and the Escape key.
   const onClose = () => {
     setOpen(false)
+    setLoaded(false)
     document.body.style.overflow = ''
   }
 
@@ -50,7 +53,14 @@ export default function SuggestGame() {
             </button>
           </div>
           {/* Mounted only while open, so Google isn't contacted on every page view. */}
-          {open && <iframe src={EMBED_URL} title="Suggest a game form" className="min-h-0 w-full flex-1 bg-white" />}
+          <div className="relative min-h-0 flex-1">
+            {open && (
+              <>
+                <iframe src={EMBED_URL} title="Suggest a game form" onLoad={() => setLoaded(true)} className="size-full bg-white" />
+                {!loaded && <Loader label="Loading the form…" className="absolute inset-0 bg-card px-4" />}
+              </>
+            )}
+          </div>
           <a
             href={FORM_URL}
             target="_blank"

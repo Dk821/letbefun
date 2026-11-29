@@ -1,14 +1,21 @@
-import { Component, useState } from 'react'
+import { Component, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Heart, Share2, Check, Loader2, Play, Clock } from 'lucide-react'
+import { Heart, Share2, Check, Play, Clock } from 'lucide-react'
 import { favoritesStore, toggleFavorite, useStore } from '../services/storage/index.js'
 import { iconSrc } from '../data/games.meta.js'
 
-export function Loader({ label = 'Loading…' }) {
+export function Loader({ label = 'Loading…', className = 'py-24' }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 4000)
+    return () => clearTimeout(timer)
+  }, [])
   return (
-    <div role="status" className="flex items-center justify-center gap-2 py-24 text-muted">
-      <Loader2 className="animate-spin" size={18} aria-hidden /> {label}
+    <div role="status" className={`flex flex-col items-center justify-center gap-4 text-center text-muted ${className}`}>
+      <span className="loader-dots" aria-hidden="true"><i /><i /><i /></span>
+      <span className="text-sm font-semibold">{label}</span>
+      {slow && <span className="text-xs">This is taking longer than usual. Please wait a moment.</span>}
     </div>
   )
 }
