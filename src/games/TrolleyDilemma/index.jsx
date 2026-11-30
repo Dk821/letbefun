@@ -1,21 +1,36 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { useGameData } from '../../hooks/index.js'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, RotateCcw } from 'lucide-react'
+import { useGameData, useSound } from '../../hooks/index.js'
 import { SCENARIOS } from './scenarios.js'
+import Scene, { outcomeOf } from './Scene.jsx'
+import './trolley.css'
+
+const OPTIONS = ['a', 'b']
+const rise = (delay) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.35 } })
 
 export default function TrolleyDilemma() {
   const [log, setLog] = useGameData('trolley-dilemma', 'choices', {}, (v) => v && typeof v === 'object')
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState(null)
+  const [luck, setLuck] = useState(0)
   const [answers, setAnswers] = useState([])
+  const play = useSound()
   const done = i >= SCENARIOS.length
   const s = SCENARIOS[Math.min(i, SCENARIOS.length - 1)]
 
   function choose(opt) {
     if (picked != null) return
     setPicked(opt)
+    setLuck(Math.random())
     setAnswers((a) => [...a, opt])
     setLog((l) => ({ ...l, [s.id]: { ...(l[s.id] || { a: 0, b: 0 }), [opt]: ((l[s.id] || { a: 0, b: 0 })[opt] || 0) + 1 } }))
+    play('tick')
+  }
+
+  function next() {
+    setI(i + 1)
+    setPicked(null)
   }
 
   function restart() {
@@ -24,74 +39,127 @@ export default function TrolleyDilemma() {
     setAnswers([])
   }
 
-  if (done) {
-    const act = answers.filter((a, idx) => SCENARIOS[idx][a].act).length
-    const util = answers.filter((a, idx) => SCENARIOS[idx][a].more).length
-    return (
-      <div className="card mx-auto max-w-xl p-8 text-center">
-        <p className="text-5xl" aria-hidden>🧭</p>
-        <h2 id="trolley-results-title" className="mt-2 text-3xl font-bold">Your moral compass</h2>
-        <ul className="mt-5 space-y-2 text-left">
-          <li className="rounded-xl bg-soft p-3">You chose the option that <b>saves more lives</b> in {util} of {SCENARIOS.length} dilemmas.</li>
-          <li className="rounded-xl bg-soft p-3">You were willing to <b>actively intervene</b> in {act} of {SCENARIOS.length}.</li>
-        </ul>
-        <p className="mt-4 text-sm text-muted">Totals for each scenario across all your plays on this device are saved locally — nothing is uploaded.</p>
-        <button className="btn btn-primary mt-5" onClick={restart}>Go again</button>
-      </div>
-    )
-  }
+  if (done) return <Results answers={answers} onRestart={restart} />
 
   const stat = log[s.id] || { a: 0, b: 0 }
   const total = stat.a + stat.b
+  const result = picked && outcomeOf(s.id, picked, luck)
+  const uncertain = picked === 'a' && s.id === 'delay'
+
   return (
-    <div className="mx-auto max-w-2xl">
-      <p className="text-sm font-semibold text-muted">Scenario {i + 1} of {SCENARIOS.length}</p>
-      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-soft" aria-hidden>
-        <div className="h-full bg-game transition-all" style={{ width: `${(i / SCENARIOS.length) * 100}%` }} />
-      </div>
-      <motion.div key={s.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card mt-4 p-6">
-        <TrackArt kind={s.art} />
-        <h2 id={`trolley-scenario-${s.id}`} className="mt-4 text-2xl font-bold">{s.title}</h2>
-        <p className="mt-2 text-muted">{s.text}</p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {['a', 'b'].map((k) => {
-            const pct = total ? Math.round(((stat[k] || 0) / total) * 100) : 0
-            return (
-              <button
-                key={k}
-                onClick={() => choose(k)}
-                disabled={picked != null && picked !== k}
-                className="rounded-2xl border-2 p-4 text-left transition enabled:hover:-translate-y-0.5 disabled:opacity-50"
-                style={{ borderColor: picked === k ? 'var(--game)' : 'var(--line)', background: picked === k ? 'color-mix(in srgb, var(--game) 14%, transparent)' : undefined }}
-              >
-                <span className="font-semibold">{s[k].label}</span>
-                {picked != null && <span className="mt-2 block text-xs text-muted">{pct}% of your past picks</span>}
-              </button>
-            )
-          })}
+    <div className="tp mx-auto max-w-2xl pb-3 pr-2">
+      <div className="flex items-end justify-between gap-3">
+        <p className="tp-title text-sm">
+          Dilemma {i + 1} <span className="opacity-60">of {SCENARIOS.length}</span>
+        </p>
+        <div className="flex flex-1 justify-end gap-1" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={SCENARIOS.length} aria-valuenow={answers.length}>
+          {SCENARIOS.map((x, n) => (
+            <span key={x.id} className="h-2 max-w-5 flex-1 border border-current transition-colors duration-500" style={{ background: n < answers.length ? 'currentColor' : 'transparent' }} />
+          ))}
         </div>
-        {picked != null && (
-          <div className="mt-4 flex items-center justify-between gap-3" aria-live="polite">
-            <p className="text-sm text-muted">{s.note}</p>
-            <button className="btn btn-primary shrink-0" autoFocus onClick={() => { setI(i + 1); setPicked(null) }}>{i + 1 === SCENARIOS.length ? 'See results' : 'Next'}</button>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.article key={s.id} className="tp-card mt-3" initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.28 }}>
+          <div className="tp-stage">
+            <div className="mx-auto max-w-[min(100%,56dvh)]">
+              <Scene id={s.id} result={result} />
+            </div>
           </div>
-        )}
-      </motion.div>
+          <div className="p-4 sm:p-6">
+            <motion.h2 {...rise(0.1)} id={`trolley-scenario-${s.id}`} className="tp-title text-2xl sm:text-3xl">
+              {s.title}
+            </motion.h2>
+            <motion.p {...rise(0.18)} className="mt-2 leading-relaxed opacity-80">
+              {s.text}
+            </motion.p>
+            <motion.div {...rise(0.26)} className="mt-4 grid gap-3 sm:grid-cols-2">
+              {OPTIONS.map((k) => (
+                <button key={k} type="button" className="tp-btn" onClick={() => choose(k)} disabled={picked != null} aria-pressed={picked === k}>
+                  <span className="tp-key" aria-hidden>
+                    {k.toUpperCase()}
+                  </span>
+                  {s[k].label}
+                </button>
+              ))}
+            </motion.div>
+
+            <div aria-live="polite">
+              {picked != null && (
+                <motion.div {...rise(0.45)} className="mt-5 border-t-2 border-dashed border-current pt-4">
+                  <div className="space-y-2">
+                    {OPTIONS.map((k) => {
+                      const pct = total ? Math.round(((stat[k] || 0) / total) * 100) : 0
+                      return (
+                        <div key={k} className="flex items-center gap-3 text-sm font-bold">
+                          <span className="w-4" aria-hidden>{k.toUpperCase()}</span>
+                          <div className="tp-track flex-1" aria-hidden>
+                            <motion.div className="tp-fill" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ delay: 0.6, duration: 0.6 }} />
+                          </div>
+                          <span className="w-12 text-right tabular-nums">
+                            {pct}%<span className="sr-only"> of your past picks chose {s[k].label}</span>
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                  <p className="mt-1 text-xs opacity-60">Your own picks on this device</p>
+                  {uncertain && <p className="mt-3 font-bold">{result === 'side' ? 'The switch worked.' : 'The switch failed.'}</p>}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <p className="tp-title min-w-0 flex-1 basis-48 italic">{s.note}</p>
+                    <button type="button" className="tp-next" autoFocus onClick={next}>
+                      {i + 1 === SCENARIOS.length ? 'See results' : 'Next'} <ArrowRight size={16} aria-hidden />
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </motion.article>
+      </AnimatePresence>
     </div>
   )
 }
 
-function TrackArt({ kind }) {
-  const people = kind === 'many' ? [0, 1, 2, 3, 4] : kind === 'bridge' ? [0] : [0]
+function Results({ answers, onRestart }) {
+  const act = answers.filter((a, idx) => SCENARIOS[idx][a].act).length
+  const more = answers.filter((a, idx) => SCENARIOS[idx][a].more).length
+  const rows = [
+    ['Chose the option that saves more lives', more],
+    ['Were willing to actively intervene', act],
+  ]
   return (
-    <svg viewBox="0 0 400 90" className="w-full" role="img" aria-label="Illustration of a trolley on a track">
-      <line x1="0" y1="60" x2="400" y2="60" stroke="var(--ink)" strokeWidth="3" />
-      <path d="M200 60 Q 260 60 300 30 L 400 30" fill="none" stroke="var(--ink)" strokeWidth="3" />
-      <rect x="30" y="34" width="60" height="26" rx="6" fill="var(--game)" stroke="var(--ink)" strokeWidth="2" />
-      <circle cx="44" cy="62" r="5" fill="var(--ink)" /><circle cx="76" cy="62" r="5" fill="var(--ink)" />
-      {people.map((p) => <text key={p} x={290 + p * 18} y="56" fontSize="16">🧍</text>)}
-      <text x="340" y="26" fontSize="16">🧍</text>
-      {kind === 'bridge' && <text x="170" y="30" fontSize="18">🌉</text>}
-    </svg>
+    <div className="tp mx-auto max-w-xl pb-3 pr-2">
+      <motion.div className="tp-card p-6 sm:p-8" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}>
+        <h2 id="trolley-results-title" className="tp-title text-center text-3xl">Your moral compass</h2>
+        <div className="mt-6 space-y-5">
+          {rows.map(([label, n], r) => (
+            <motion.div key={label} {...rise(0.2 + r * 0.15)}>
+              <p className="flex items-baseline justify-between gap-3">
+                <span>{label}</span>
+                <span className="tp-title text-2xl">{n}/{SCENARIOS.length}</span>
+              </p>
+              <div className="tp-track mt-1 !h-3" aria-hidden>
+                <motion.div className="tp-fill" initial={{ width: 0 }} animate={{ width: `${(n / SCENARIOS.length) * 100}%` }} transition={{ delay: 0.4 + r * 0.15, duration: 0.8 }} />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        <ol className="mt-6 border-t-2 border-current text-sm">
+          {SCENARIOS.map((x, n) => (
+            <motion.li key={x.id} {...rise(0.5 + n * 0.05)} className="flex justify-between gap-3 border-b border-dashed border-current py-1.5">
+              <span>{x.title}</span>
+              <b className="text-right">{x[answers[n]].label}</b>
+            </motion.li>
+          ))}
+        </ol>
+        <p className="mt-4 text-sm opacity-60">Totals for each scenario across your plays are saved only on this device. Nothing is uploaded.</p>
+        <div className="mt-5 text-center">
+          <button type="button" className="tp-next" onClick={onRestart} autoFocus>
+            <RotateCcw size={16} aria-hidden /> Go again
+          </button>
+        </div>
+      </motion.div>
+    </div>
   )
 }

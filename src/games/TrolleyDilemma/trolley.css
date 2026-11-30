@@ -1,0 +1,48 @@
+/* Strictly black and white. The two tones swap in the dark theme. */
+.tp { --tp-ink: #0b0b0b; --tp-paper: #ffffff; color: var(--tp-ink); }
+.dark .tp { --tp-ink: #f5f5f5; --tp-paper: #0b0b0b; }
+
+.tp-card { border: 2px solid var(--tp-ink); border-radius: 0.5rem; background: var(--tp-paper); box-shadow: 8px 8px 0 var(--tp-ink); }
+.tp-title { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.01em; }
+.tp-stage { border-bottom: 2px solid var(--tp-ink); padding: 0.5rem 0.5rem 0; }
+
+.tp-btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  border: 2px solid var(--tp-ink);
+  border-radius: 0.35rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+  isolation: isolate;
+  transition: color 0.25s, opacity 0.3s, transform 0.15s, box-shadow 0.15s;
+}
+/* A black fill sweeps across on hover and stays on the chosen answer. */
+.tp-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tp-ink); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.tp-btn:not(:disabled):hover, .tp-btn:focus-visible { color: var(--tp-paper); }
+.tp-btn:not(:disabled):hover::before, .tp-btn:focus-visible::before, .tp-btn[aria-pressed="true"]::before { transform: scaleX(1); }
+.tp-btn:not(:disabled):hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--tp-ink); }
+.tp-btn[aria-pressed="true"] { color: var(--tp-paper); cursor: default; }
+.tp-btn:disabled[aria-pressed="false"] { opacity: 0.35; cursor: default; }
+.tp-key { display: grid; flex: none; place-items: center; width: 1.9rem; height: 1.9rem; border: 2px solid currentColor; border-radius: 999px; font-family: Georgia, serif; }
+
+.tp-next { border: 2px solid var(--tp-ink); border-radius: 999px; background: var(--tp-ink); color: var(--tp-paper); min-height: 2.75rem; padding: 0.5rem 1.5rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: gap 0.2s, background-color 0.2s, color 0.2s; }
+.tp-next:hover { gap: 0.85rem; background: var(--tp-paper); color: var(--tp-ink); }
+
+.tp-track { height: 0.6rem; border: 2px solid var(--tp-ink); border-radius: 999px; overflow: hidden; }
+.tp-fill { height: 100%; background: var(--tp-ink); }
+
+.tp-rumble { animation: tp-rumble 0.18s linear infinite alternate; }
+@keyframes tp-rumble { to { transform: translateY(-1.2px); } }
+.tp-speed { animation: tp-speed 0.7s ease-in-out infinite; }
+@keyframes tp-speed { 50% { transform: translateX(-6px); opacity: 0.15; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-rumble, .tp-speed { animation: none; }
+  .tp-btn, .tp-btn::before, .tp-next { transition: none; }
+}
