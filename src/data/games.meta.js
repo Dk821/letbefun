@@ -239,6 +239,20 @@ export const GAMES = [
       'Press Escape or the Pause button to pause.',
     ],
   },
+  {
+    slug: 'doodle-jump', folder: 'DoodleJump', title: 'Doodle Jump', emoji: '👾', color: '#6ed12f', category: 'Arcade',
+    tagline: 'Bounce ever higher up a sketchbook sky.',
+    description: 'Steer a bouncy jelly alien up an endless page of hand-drawn platforms, grab springs and jetpacks, and chase your best height.',
+    minutes: 4, added: '2026-11-30', featured: false,
+    instructions: [
+      'Press Play. Your alien bounces by itself every time it lands.',
+      'Steer with the arrow keys or A and D. On touch screens, hold the left or right half, or drag.',
+      'Leave one side of the screen to come back on the other.',
+      'Blue platforms move, dashed ones vanish after a bounce (then slowly return) and cracked brown ones break without bouncing you.',
+      'Springs launch you higher and jetpacks fly you far up. Fall off the bottom and the run ends.',
+      'Press Escape, P or the Pause button to pause.',
+    ],
+  },
 ]
 
 export const getMeta = (slug) => GAMES.find((g) => g.slug === slug)
