@@ -159,14 +159,14 @@ export const GAMES = [
     slug: 'hangman', folder: 'Hangman', title: 'Hangman', emoji: '🔤', color: '#f43f5e', category: 'Puzzle',
     tagline: 'Guess the word before the drawing is finished.',
     description: 'Answer the question by picking letters to uncover the hidden word, with two hints per word. Six wrong guesses and it is over.',
-    minutes: 3, added: '2026-11-19', featured: false,
+    minutes: 3, added: '2026-11-19', featured: true,
     instructions: ['Read the highlighted question, then tap letters (or type them) to spell the answer.', 'Stuck? Hint reveals a letter, twice per word.', 'Right letters flip into the word.', 'Six wrong guesses and the game is lost.', 'Win in a row to build your streak.'],
   },
   {
     slug: 'higher-lower', folder: 'HigherLower', title: 'Higher or Lower', emoji: '🃏', color: '#06b6d4', category: 'Thought',
     tagline: 'How long can your streak last?',
     description: 'Guess whether the next card is higher or lower. Ties are safe.',
-    minutes: 2, added: '2026-11-20', featured: false,
+    minutes: 2, added: '2026-11-20', featured: true,
     instructions: ['Look at the current card.', 'Guess if the next card will be higher or lower.', 'Each correct guess grows your streak; one wrong guess ends it.'],
   },
   {
