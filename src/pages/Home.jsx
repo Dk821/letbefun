@@ -8,7 +8,7 @@ import { useSeo } from '../hooks/index.js'
 
 export default function Home() {
   useSeo(PAGES.home)
-  const featured = GAMES.filter((g) => g.featured)
+  const featured = GAMES.filter((g) => g.featured).sort((a, b) => b.added.localeCompare(a.added))
   const latest = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 4)
 
   return (

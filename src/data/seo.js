@@ -47,26 +47,27 @@ const GAME_TITLES = {
   'dice-and-coin': 'Online Dice Roller and Coin Flip',
   'space-impact': 'Space Impact: Free Retro Space Shooter Game',
   'brick-breaker': 'Brick Breaker - Free Online Arcade Game',
-  'doodle-jump': 'Doodle Jump: Free Online Jumping Game',
-  'maze-muncher': 'Maze Muncher: Free Retro Maze Chase Game',
+  'doodle-jump': 'Doodle Jump Online: Play Free, No Download',
+  'maze-muncher': 'Maze Muncher: Free Online Maze Chase Game',
 }
 
 // Shorter search descriptions where tagline + description would run long.
 const GAME_DESCRIPTIONS = {
+  'deep-sea': 'Scroll 11 km from sunlit shallows to the Challenger Deep. Meet 41 creatures and records, with live pressure, temperature and light readings.',
   'password-challenge': 'A password field with increasingly unreasonable rules. Type a password that satisfies every rule. Nothing you type ever leaves your device.',
   'trolley-dilemma': 'Twelve fictional moral dilemmas. Pick a side, then see what your choices say about your leanings. Choices are saved only on this device.',
   'space-impact': 'Play a free retro space shooter in your browser. Blast enemy fleets, beat bosses and dodge asteroids on desktop or mobile. No download needed.',
   'brick-breaker': 'Play Brick Breaker online for free. Destroy colorful bricks, collect power-ups, complete levels and beat your highest score. No download required.',
-  'doodle-jump': 'Play a free Doodle Jump style game in your browser. Bounce up hand-drawn platforms, grab springs and jetpacks and beat your best score. No download.',
-  'maze-muncher': 'Play a free retro maze chase game in your browser. Eat pellets, dodge four clever bugs and chase high scores with keys or touch. No download.',
+  'doodle-jump': 'Play a free Doodle Jump style game online. Bounce up notebook-paper platforms, grab springs and jetpacks, and steer with keys or touch. No sign-up.',
+  'maze-muncher': 'Play Maze Muncher, a free retro maze chase game. Eat pellets, turn the tables on four bugs and beat your high score on mobile or desktop.',
 }
 
 // Extra search keywords for individual games.
 const GAME_KEYWORDS = {
   'space-impact': ['space shooter game', 'retro arcade shooter', 'side scrolling shooter', 'spaceship game'],
   'brick-breaker': ['brick breaker game', 'breakout game', 'arkanoid style game', 'paddle and ball game'],
-  'doodle-jump': ['doodle jump game', 'jumping game', 'endless jumper', 'platform jumping game'],
-  'maze-muncher': ['maze chase game', 'retro maze game', 'dot eating game', 'classic arcade game'],
+  'doodle-jump': ['doodle jump game', 'jumping game', 'endless jumper', 'platform jumping game', 'vertical jump game', 'mobile browser game'],
+  'maze-muncher': ['maze chase game', 'retro maze game', 'dot eating game', 'pellet eating game', 'classic arcade game', 'mobile maze game'],
 }
 
 const BASE_KEYWORDS = ['free online games', 'browser games', 'no download games', 'letbe.fun']
@@ -98,7 +99,7 @@ export const PAGES = {
     path: '/',
     title: `${GAMES.length} Free Browser Games to Play, No Download | letbe.fun`,
     description: HOME_DESCRIPTION,
-    keywords: ['mini games', 'puzzle games', 'arcade games', 'fun websites'],
+    keywords: ['mini games', 'puzzle games', 'arcade games', 'jumping games', 'maze games', 'fun websites'],
     jsonLd: [
       { '@type': 'WebSite', '@id': `${SITE}/#website`, name: SITE_NAME, alternateName: 'letbe fun', url: `${SITE}/`, description: HOME_DESCRIPTION, inLanguage: 'en', publisher },
       gameList(),

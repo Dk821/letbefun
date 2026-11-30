@@ -158,9 +158,9 @@ export const GAMES = [
   {
     slug: 'hangman', folder: 'Hangman', title: 'Hangman', emoji: '🔤', color: '#f43f5e', category: 'Puzzle',
     tagline: 'Guess the word before the drawing is finished.',
-    description: 'Pick letters to uncover a hidden word. Six wrong guesses and it is over.',
+    description: 'Answer the question by picking letters to uncover the hidden word, with two hints per word. Six wrong guesses and it is over.',
     minutes: 3, added: '2026-11-19', featured: false,
-    instructions: ['Click letters (or type them) to guess.', 'Right letters fill in the word.', 'Six wrong guesses and the game is lost.'],
+    instructions: ['Read the highlighted question, then tap letters (or type them) to spell the answer.', 'Stuck? Hint reveals a letter, twice per word.', 'Right letters flip into the word.', 'Six wrong guesses and the game is lost.', 'Win in a row to build your streak.'],
   },
   {
     slug: 'higher-lower', folder: 'HigherLower', title: 'Higher or Lower', emoji: '🃏', color: '#06b6d4', category: 'Thought',
@@ -229,7 +229,7 @@ export const GAMES = [
     slug: 'brick-breaker', folder: 'BrickBreaker', title: 'Brick Breaker', emoji: '🧱', color: '#8b5cf6', category: 'Arcade',
     tagline: 'Break every brick. Keep the ball alive.',
     description: 'Play the ultimate brick-breaking arcade challenge. Destroy colorful bricks, collect power-ups and conquer challenging levels.',
-    minutes: 5, added: '2026-11-28', featured: false,
+    minutes: 5, added: '2026-11-28', featured: true,
     instructions: [
       'Pick a difficulty, then press Play to take on all 10 levels.',
       'Move the paddle with the mouse, the arrow keys or A and D, or drag on touch screens.',
@@ -243,7 +243,7 @@ export const GAMES = [
     slug: 'doodle-jump', folder: 'DoodleJump', title: 'Doodle Jump', emoji: '👾', color: '#6ed12f', category: 'Arcade',
     tagline: 'Bounce ever higher up a sketchbook sky.',
     description: 'Steer a bouncy jelly alien up an endless page of hand-drawn platforms, grab springs and jetpacks, and chase your best height.',
-    minutes: 4, added: '2026-11-30', featured: false,
+    minutes: 4, added: '2026-11-30', featured: true,
     instructions: [
       'Press Play. Your alien bounces by itself every time it lands.',
       'Steer with the arrow keys or A and D. On touch screens, hold the left or right half, or drag.',
@@ -257,7 +257,7 @@ export const GAMES = [
     slug: 'maze-muncher', folder: 'MazeMuncher', title: 'Maze Muncher', emoji: '🤖', color: '#ffe22e', category: 'Arcade',
     tagline: 'Eat every pellet. Dodge the bugs.',
     description: 'A retro maze chase: steer a hungry robot, clear the pellets, grab power pellets and turn the tables on four crafty bugs.',
-    minutes: 5, added: '2026-11-30', featured: false,
+    minutes: 5, added: '2026-11-30', featured: true,
     instructions: [
       'Press Play. Steer with the arrow keys or WASD, the on-screen pad, or by swiping.',
       'Press a turn early and your robot takes it at the next opening.',

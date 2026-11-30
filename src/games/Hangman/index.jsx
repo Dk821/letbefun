@@ -1,73 +1,165 @@
 import { useState } from 'react'
+import { ArrowRight, Heart, Lightbulb, Tag } from 'lucide-react'
 import { Stat } from '../../components/ui.jsx'
 import { useGameData, useKey, useSound } from '../../hooks/index.js'
+import Scene from './Scene.jsx'
+import { pickWord } from './words.js'
+import './hangman.css'
 
-const WORDS = ['planet', 'rocket', 'garden', 'puzzle', 'jungle', 'island', 'castle', 'dragon', 'wizard', 'pirate', 'volcano', 'penguin', 'compass', 'harvest', 'lantern', 'thunder', 'mystery', 'monster', 'diamond', 'journey', 'whisper', 'blanket', 'giraffe', 'orchestra', 'adventure', 'telescope', 'butterfly', 'chocolate', 'mountain', 'keyboard']
 const LIVES = 6
-const pick = () => WORDS[Math.floor(Math.random() * WORDS.length)]
-const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('')
+const HINTS = 2 // per word
+const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
 
 export default function Hangman() {
-  const [word, setWord] = useState(pick)
+  const [round, setRound] = useState(() => pickWord())
   const [guessed, setGuessed] = useState([])
+  const [hints, setHints] = useState(0)
   const [stats, setStats] = useGameData('hangman', 'stats', { w: 0, l: 0 }, (v) => v && typeof v.w === 'number')
+  const [streak, setStreak] = useGameData('hangman', 'streak', { now: 0, best: 0 }, (v) => v && typeof v.now === 'number')
   const play = useSound()
+
+  const { word, question, category } = round
   const wrong = guessed.filter((c) => !word.includes(c))
-  const won = word.split('').every((c) => guessed.includes(c))
+  const won = [...word].every((c) => guessed.includes(c))
   const lost = wrong.length >= LIVES
   const over = won || lost
+  const left = LIVES - wrong.length
+  const missing = [...new Set(word)].filter((c) => !guessed.includes(c))
+  const hintsLeft = HINTS - hints
+  // A hint never gives away the last letter: finishing the word is up to the player.
+  const canHint = !over && hintsLeft > 0 && missing.length > 1
 
   const guess = (c) => {
     if (over || guessed.includes(c)) return
-    const g = [...guessed, c]
-    setGuessed(g)
-    const nowWon = word.split('').every((x) => g.includes(x))
-    const nowLost = g.filter((x) => !word.includes(x)).length >= LIVES
-    if (nowWon) { setStats((s) => ({ ...s, w: s.w + 1 })); play('win') }
-    else if (nowLost) { setStats((s) => ({ ...s, l: s.l + 1 })); play('bad') }
-    else play(word.includes(c) ? 'good' : 'tick')
+    const next = [...guessed, c]
+    setGuessed(next)
+    const nowWon = [...word].every((x) => next.includes(x))
+    const nowLost = next.filter((x) => !word.includes(x)).length >= LIVES
+    if (nowWon) {
+      setStats((s) => ({ ...s, w: s.w + 1 }))
+      setStreak((s) => ({ now: s.now + 1, best: Math.max(s.best, s.now + 1) }))
+      play('win')
+    } else if (nowLost) {
+      setStats((s) => ({ ...s, l: s.l + 1 }))
+      setStreak((s) => ({ ...s, now: 0 }))
+      play('bad')
+    } else play(word.includes(c) ? 'good' : 'tick')
   }
-  useKey((e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return
-    const c = e.key.toLowerCase()
-    if (c.length === 1 && LETTERS.includes(c)) guess(c)
-  }, [guessed, word])
-  const again = () => { setWord(pick()); setGuessed([]) }
 
-  const parts = [
-    <circle key="h" cx="150" cy="70" r="16" />,
-    <line key="b" x1="150" y1="86" x2="150" y2="140" />,
-    <line key="la" x1="150" y1="100" x2="128" y2="124" />,
-    <line key="ra" x1="150" y1="100" x2="172" y2="124" />,
-    <line key="ll" x1="150" y1="140" x2="130" y2="174" />,
-    <line key="rl" x1="150" y1="140" x2="170" y2="174" />,
-  ]
+  const hint = () => {
+    if (!canHint) return
+    setHints((n) => n + 1)
+    guess(missing[Math.floor(Math.random() * missing.length)])
+  }
+
+  const again = () => {
+    setRound(pickWord(word))
+    setGuessed([])
+    setHints(0)
+  }
+
+  useKey(
+    (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      const c = e.key.toLowerCase()
+      if (/^[a-z]$/.test(c)) guess(c)
+      else if (e.key === 'Enter' && over && e.target.tagName !== 'BUTTON') again()
+    },
+    [guessed, round],
+  )
 
   return (
-    <div className="mx-auto max-w-xl">
-      <div className="mb-3 grid grid-cols-3 gap-3">
-        <Stat label="Lives" value={'❤️'.repeat(LIVES - wrong.length) || '💀'} />
-        <Stat label="Wins" value={stats.w} />
-        <Stat label="Losses" value={stats.l} />
+    <div className="mx-auto max-w-xl lg:grid lg:max-w-5xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-6">
+      <div>
+        <div className="hm-stats mb-2 grid grid-cols-3 gap-2">
+          <Stat label="Wins" value={stats.w} />
+          <Stat label="Losses" value={stats.l} />
+          <Stat label="Streak" value={streak.now} hint={`Best ${streak.best}`} />
+        </div>
+        {/* A new key restarts the shake on every mistake. */}
+        <div key={wrong.length} className={`hm-scene mx-auto aspect-[260/220] w-full max-w-[min(100%,34dvh)] lg:max-w-none ${wrong.length && !over ? 'hm-shake' : ''}`}>
+          <Scene wrong={wrong.length} lives={LIVES} won={won} lost={lost} />
+        </div>
       </div>
-      <svg viewBox="0 0 220 200" className="mx-auto h-48 w-full max-w-[16rem]" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" aria-hidden>
-        <line x1="30" y1="190" x2="190" y2="190" /><line x1="60" y1="190" x2="60" y2="20" /><line x1="60" y1="20" x2="150" y2="20" /><line x1="150" y1="20" x2="150" y2="54" />
-        <g stroke="var(--game)">{parts.slice(0, wrong.length)}</g>
-      </svg>
-      <p className="my-4 text-center font-mono text-4xl font-bold tracking-[0.3em]" aria-label="word">
-        {word.split('').map((c) => (guessed.includes(c) || lost ? c : '_')).join(' ')}
-      </p>
-      <p className="mb-3 text-center font-display text-xl font-bold" aria-live="polite">{won ? '🎉 You got it!' : lost ? 'Out of lives' : ''}</p>
-      <div className="flex flex-wrap justify-center gap-1.5">
-        {LETTERS.map((c) => {
-          const used = guessed.includes(c)
-          return (
-            <button key={c} disabled={used || over} onClick={() => guess(c)} className="btn !min-h-10 !w-10 !p-0 uppercase"
-              style={used ? { background: word.includes(c) ? '#bbf7d0' : '#fecaca', color: '#111' } : undefined}>{c}</button>
-          )
-        })}
+
+      <div className="text-center">
+        <div className="hm-info mt-3 flex flex-wrap items-center justify-between gap-2 lg:mt-0">
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-sm font-bold">
+            <Tag size={14} className="text-game" aria-hidden /> {category}
+          </p>
+          <p className="flex gap-1" role="img" aria-label={`${left} lives left`}>
+            {Array.from({ length: LIVES }, (_, i) => (
+              <Heart key={i} size={20} className={`transition-all duration-300 ${i < left ? 'fill-rose-500 text-rose-500' : 'scale-75 text-muted opacity-40'}`} aria-hidden />
+            ))}
+          </p>
+        </div>
+
+        {/* A new key makes each new question glow. */}
+        <div key={question} className="hm-question">
+          <p className="hm-badge">Question</p>
+          <p className="hm-question-text" aria-live="polite">{question}</p>
+          <button type="button" className="hm-hint" onClick={hint} disabled={!canHint}>
+            <Lightbulb size={16} aria-hidden /> Hint: reveal a letter
+            <span className="hm-count" aria-label={`${hintsLeft} left`}>{hintsLeft}</span>
+          </button>
+        </div>
+
+        {/* The word. Tiles are keyed by round so that each new word starts blank. */}
+        <div key={word} className="hm-word my-4 flex justify-center gap-1 sm:gap-1.5" role="group" aria-label="Word">
+          {[...word].map((c, i) => {
+            const found = guessed.includes(c)
+            const show = found || lost
+            return (
+              <span key={i} className="hm-tile min-w-0 max-w-12 flex-1">
+                <span
+                  key={`${show}-${won}`}
+                  className={`grid aspect-[4/5] place-items-center rounded-lg border-2 font-mono text-xl font-bold uppercase sm:text-2xl ${show ? (won ? 'hm-hop border-green-500 bg-green-500/15' : found ? 'hm-reveal border-game bg-game/15' : 'hm-reveal border-red-500 bg-red-500/10 text-red-500') : 'border-line border-b-[5px] bg-card'}`}
+                  style={{ animationDelay: won ? `${i * 70}ms` : lost && !found ? `${i * 60}ms` : undefined }}
+                >
+                  {show ? c : <span className="sr-only">blank</span>}
+                </span>
+              </span>
+            )
+          })}
+        </div>
+
+        <div aria-live="polite">
+          {over && (
+            <div className="hm-reveal mb-3">
+              <p className={`font-display text-2xl font-black ${won ? 'text-green-500' : 'text-red-500'}`}>{won ? 'You got it!' : 'Out of lives'}</p>
+              <p className="text-sm text-muted">
+                The word was <b className="uppercase text-ink">{word}</b>
+              </p>
+              <button type="button" className="btn btn-primary mt-2 !px-8 !py-3" onClick={again} autoFocus>
+                Next word <ArrowRight size={16} aria-hidden />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="space-y-1.5" role="group" aria-label="Letters">
+          {ROWS.map((row) => (
+            <div key={row} className="flex justify-center gap-1 sm:gap-1.5">
+              {[...row].map((c) => {
+                const used = guessed.includes(c)
+                const hit = used && word.includes(c)
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    disabled={used || over}
+                    onClick={() => guess(c)}
+                    aria-label={used ? `${c}, ${hit ? 'in the word' : 'not in the word'}` : c}
+                    className={`hm-key h-12 min-w-0 max-w-11 flex-1 cursor-pointer rounded-lg border-2 text-base font-bold uppercase disabled:cursor-default ${used ? (hit ? 'border-green-600 bg-green-500 text-white' : 'border-transparent bg-soft text-muted line-through opacity-50') : 'border-line bg-card enabled:hover:border-game disabled:opacity-60'}`}
+                  >
+                    {c}
+                  </button>
+                )
+              })}
+            </div>
+          ))}
+        </div>
       </div>
-      {over && <div className="mt-4 text-center"><button className="btn btn-primary" onClick={again}>Next word</button></div>}
     </div>
   )
 }
