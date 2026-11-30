@@ -253,6 +253,20 @@ export const GAMES = [
       'Press Escape, P or the Pause button to pause.',
     ],
   },
+  {
+    slug: 'maze-muncher', folder: 'MazeMuncher', title: 'Maze Muncher', emoji: '🤖', color: '#ffe22e', category: 'Arcade',
+    tagline: 'Eat every pellet. Dodge the bugs.',
+    description: 'A retro maze chase: steer a hungry robot, clear the pellets, grab power pellets and turn the tables on four crafty bugs.',
+    minutes: 5, added: '2026-11-30', featured: false,
+    instructions: [
+      'Press Play. Steer with the arrow keys or WASD, the on-screen pad, or by swiping.',
+      'Press a turn early and your robot takes it at the next opening.',
+      'Eat every pellet to clear the level. The side tunnel leads to the opposite edge.',
+      'Flashing power pellets make the bugs flee. Chomp them for 200, 400, 800 and 1600 points.',
+      'Touching a normal bug costs one of your three lives. Bugs get faster each level.',
+      'Press Escape, P or the Pause button to pause.',
+    ],
+  },
 ]
 
 export const getMeta = (slug) => GAMES.find((g) => g.slug === slug)

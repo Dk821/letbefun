@@ -48,6 +48,7 @@ const GAME_TITLES = {
   'space-impact': 'Space Impact: Free Retro Space Shooter Game',
   'brick-breaker': 'Brick Breaker - Free Online Arcade Game',
   'doodle-jump': 'Doodle Jump: Free Online Jumping Game',
+  'maze-muncher': 'Maze Muncher: Free Retro Maze Chase Game',
 }
 
 // Shorter search descriptions where tagline + description would run long.
@@ -57,6 +58,7 @@ const GAME_DESCRIPTIONS = {
   'space-impact': 'Play a free retro space shooter in your browser. Blast enemy fleets, beat bosses and dodge asteroids on desktop or mobile. No download needed.',
   'brick-breaker': 'Play Brick Breaker online for free. Destroy colorful bricks, collect power-ups, complete levels and beat your highest score. No download required.',
   'doodle-jump': 'Play a free Doodle Jump style game in your browser. Bounce up hand-drawn platforms, grab springs and jetpacks and beat your best score. No download.',
+  'maze-muncher': 'Play a free retro maze chase game in your browser. Eat pellets, dodge four clever bugs and chase high scores with keys or touch. No download.',
 }
 
 // Extra search keywords for individual games.
@@ -64,6 +66,7 @@ const GAME_KEYWORDS = {
   'space-impact': ['space shooter game', 'retro arcade shooter', 'side scrolling shooter', 'spaceship game'],
   'brick-breaker': ['brick breaker game', 'breakout game', 'arkanoid style game', 'paddle and ball game'],
   'doodle-jump': ['doodle jump game', 'jumping game', 'endless jumper', 'platform jumping game'],
+  'maze-muncher': ['maze chase game', 'retro maze game', 'dot eating game', 'classic arcade game'],
 }
 
 const BASE_KEYWORDS = ['free online games', 'browser games', 'no download games', 'letbe.fun']
