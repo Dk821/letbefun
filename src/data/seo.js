@@ -49,6 +49,7 @@ const GAME_TITLES = {
   'brick-breaker': 'Brick Breaker - Free Online Arcade Game',
   'doodle-jump': 'Doodle Jump Online: Play Free, No Download',
   'maze-muncher': 'Maze Muncher: Free Online Maze Chase Game',
+  tetris: 'Tetris – Classic Block Puzzle',
 }
 
 // Shorter search descriptions where tagline + description would run long.
@@ -60,6 +61,7 @@ const GAME_DESCRIPTIONS = {
   'brick-breaker': 'Play Brick Breaker online for free. Destroy colorful bricks, collect power-ups, complete levels and beat your highest score. No download required.',
   'doodle-jump': 'Play a free Doodle Jump style game online. Bounce up notebook-paper platforms, grab springs and jetpacks, and steer with keys or touch. No sign-up.',
   'maze-muncher': 'Play Maze Muncher, a free retro maze chase game. Eat pellets, turn the tables on four bugs and beat your high score on mobile or desktop.',
+  tetris: 'Play a free classic block puzzle in your browser with hold, ghost piece and five-piece preview. Keyboard and touch controls, no download needed.',
 }
 
 // Extra search keywords for individual games.
@@ -68,6 +70,7 @@ const GAME_KEYWORDS = {
   'brick-breaker': ['brick breaker game', 'breakout game', 'arkanoid style game', 'paddle and ball game'],
   'doodle-jump': ['doodle jump game', 'jumping game', 'endless jumper', 'platform jumping game', 'vertical jump game', 'mobile browser game'],
   'maze-muncher': ['maze chase game', 'retro maze game', 'dot eating game', 'pellet eating game', 'classic arcade game', 'mobile maze game'],
+  tetris: ['block puzzle game', 'falling blocks game', 'classic puzzle game', 'tetromino game', 'mobile puzzle game'],
 }
 
 const BASE_KEYWORDS = ['free online games', 'browser games', 'no download games', 'letbe.fun']

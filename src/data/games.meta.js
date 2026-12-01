@@ -267,6 +267,20 @@ export const GAMES = [
       'Press Escape, P or the Pause button to pause.',
     ],
   },
+  {
+    slug: 'tetris', folder: 'Tetris', title: 'Tetris', emoji: '🟪', color: '#8c2fd8', startColor: '#ffd426', category: 'Puzzle',
+    tagline: 'Classic block puzzle. Stack, clear, repeat.',
+    description: 'Fit the seven falling shapes into a 10 by 20 well, hold pieces for later, clear four lines at once and keep up as the speed rises.',
+    minutes: 6, added: '2026-12-01', featured: true,
+    instructions: [
+      'Press Play. Fill whole rows to clear them; the game ends when a new piece has no room to appear.',
+      'Move with the arrow keys or A and D. Press Down or S to soft drop and Space to hard drop.',
+      'Rotate with Up or X, and the other way with Z. Press C or Shift to hold a piece.',
+      'On touch screens use the buttons, or drag on the board to move, tap to rotate, flick down to drop and swipe up to hold.',
+      'Clearing 1, 2, 3 or 4 rows scores 100, 300, 500 or 800 times your level. Every 10 rows raises the level and the speed.',
+      'Press Escape, P or the Pause button to pause.',
+    ],
+  },
 ]
 
 export const getMeta = (slug) => GAMES.find((g) => g.slug === slug)

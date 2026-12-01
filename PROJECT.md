@@ -2,7 +2,7 @@
 
 _Last updated: 2026-11-28_
 
-A static, frontend-only site with 31 browser mini-games. No backend, no accounts, no environment variables.
+A static, frontend-only site with 32 browser mini-games. No backend, no accounts, no environment variables.
 Production domain: `https://www.letbe.fun` (made by madgen.space).
 
 ---
@@ -62,7 +62,7 @@ Game component ─> hooks ─> services/storage ─> LocalStorage / IndexedDB
 | --- | --- | --- |
 | `prebuild` | `node scripts/gen-sitemap.mjs` | Writes `public/sitemap.xml` and `public/robots.txt` |
 | `build` | `vite build` | Bundles the app into `dist/` |
-| `postbuild` | `node scripts/prerender.mjs` | Writes one HTML file per route, plus `404.html` (43 pages) |
+| `postbuild` | `node scripts/prerender.mjs` | Writes one HTML file per route, plus `404.html` (44 pages) |
 
 ---
 
@@ -208,6 +208,7 @@ All player data stays in the visitor's browser.
 | `scale-of-the-universe` | `zoom` |
 | `spend-the-fortune` | `qty` |
 | `money-clicker` | `save` |
+| `tetris` | `best` |
 | `space-impact` | `bests`, `stats` (played, destroyed, bestTime, bosses), `difficulty` |
 | `brick-breaker` | `bests` (per mode), `stats` (played, highestLevel, bricks, powerups, time), `difficulty`, `control` |
 
