@@ -281,6 +281,20 @@ export const GAMES = [
       'Press Escape, P or the Pause button to pause.',
     ],
   },
+  {
+    slug: 'dots-and-boxes', folder: 'DotsAndBoxes', title: 'Dots and Boxes', emoji: '🔲', color: '#3b82f6', startColor: '#ef4444', category: 'Puzzle',
+    tagline: 'Join the dots. Close the boxes. Outsmart your rival.',
+    description: 'The classic pen-and-paper game: take turns drawing lines between dots, claim every box you complete and earn a bonus turn. Play a friend or a computer with three difficulty levels.',
+    minutes: 5, added: '2026-12-02', featured: true,
+    instructions: [
+      'Choose 2 Players or Play vs Computer, pick a board size from Small (3×3 dots) to Expert (6×6), then press Start. Quick Game starts at once with default settings.',
+      'Take turns drawing one line between two neighbouring dots. Click or tap a gap to draw it. Blue plays first; red is player 2 or the computer.',
+      'Draw the fourth side of a square to claim it. You score one point and must play again.',
+      'If your line does not complete a box, the turn passes. Try not to draw a third side of a box, because that lets your opponent claim it.',
+      'When every box is claimed the game ends. The most boxes wins, and equal scores make a draw.',
+      'Against the computer, Easy plays loosely, Medium avoids giving boxes away and Hard plays long chains and the endgame carefully.',
+    ],
+  },
 ]
 
 export const getMeta = (slug) => GAMES.find((g) => g.slug === slug)

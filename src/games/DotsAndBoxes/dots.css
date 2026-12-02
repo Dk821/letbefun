@@ -1,0 +1,75 @@
+/* Dots and Boxes. Colours: blue = player 1, red = player 2 / computer. */
+.db-root {
+  --db-p1: #2563eb;
+  --db-p2: #dc2626;
+  --db-edge: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.dark .db-root {
+  --db-p1: #5b93ff;
+  --db-p2: #ff6b6b;
+  --db-edge: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.db-layout { display: grid; gap: .75rem; align-items: start; }
+.db-score { grid-area: score; }
+.db-stage { grid-area: stage; }
+.db-side { grid-area: side; }
+.db-layout { grid-template-areas: 'score' 'stage' 'side'; }
+@media (min-width: 1024px), (orientation: landscape) and (min-width: 600px) and (max-height: 560px) {
+  .db-layout {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'stage score' 'stage side';
+  }
+}
+
+.db-stage { position: relative; display: grid; place-items: center; min-width: 0; }
+.db-board {
+  display: block; width: 100%; height: auto;
+  max-height: min(72dvh, 46rem); max-width: 46rem;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+@media (orientation: landscape) and (max-height: 560px) { .db-board { max-height: calc(100dvh - 5.5rem); } }
+
+.db-dot { fill: var(--ink); pointer-events: none; }
+.db-guide { stroke: var(--db-edge); stroke-linecap: round; pointer-events: none; }
+.db-line { stroke-linecap: round; pointer-events: none; stroke-dasharray: 1; animation: dbDraw .22s ease-out; }
+.db-line.p1, .db-ghost.p1 { stroke: var(--db-p1); }
+.db-line.p2, .db-ghost.p2 { stroke: var(--db-p2); }
+.db-line.last { filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 40%, transparent)); }
+.db-box { animation: dbFill .3s ease-out both; }
+.db-box.p1 { fill: color-mix(in srgb, var(--db-p1) 28%, transparent); }
+.db-box.p2 { fill: color-mix(in srgb, var(--db-p2) 28%, transparent); }
+
+.db-hit { stroke: transparent; cursor: pointer; touch-action: none; outline: none; }
+.db-ghost { stroke-linecap: round; opacity: 0; pointer-events: none; transition: opacity .1s; }
+.db-edge:active .db-ghost, .db-edge:focus-visible .db-ghost { opacity: .7; }
+@media (hover: hover) { .db-edge:hover .db-ghost { opacity: .55; } }
+.db-locked .db-hit { cursor: default; pointer-events: none; }
+
+@keyframes dbDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dbFill { from { opacity: 0; } }
+
+.db-panel { background: var(--card); border: 1.5px solid var(--line); border-radius: 1.1rem; box-shadow: 0 8px 24px -16px rgb(0 0 0 / .25); }
+.db-player {
+  display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; border-radius: .9rem;
+  border: 2px solid var(--line); background: var(--card); transition: border-color .15s, background .15s; min-width: 0;
+}
+.db-player.active.p1 { border-color: var(--db-p1); background: color-mix(in srgb, var(--db-p1) 9%, var(--card)); }
+.db-player.active.p2 { border-color: var(--db-p2); background: color-mix(in srgb, var(--db-p2) 9%, var(--card)); }
+.db-swatch { width: .9rem; height: .9rem; border-radius: 50%; flex: none; }
+.db-swatch.p1 { background: var(--db-p1); }
+.db-swatch.p2 { background: var(--db-p2); }
+.db-pulse { animation: dbPulse 1.2s ease-in-out infinite; }
+@keyframes dbPulse { 50% { transform: scale(1.35); opacity: .6; } }
+
+.db-over {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem;
+  background: color-mix(in srgb, var(--bg) 62%, transparent); backdrop-filter: blur(3px);
+  border-radius: 1.1rem; animation: dbFill .25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-line, .db-box, .db-over, .db-pulse { animation: none; }
+  .db-ghost { transition: none; }
+}

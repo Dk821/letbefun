@@ -50,6 +50,7 @@ const GAME_TITLES = {
   'doodle-jump': 'Doodle Jump Online: Play Free, No Download',
   'maze-muncher': 'Maze Muncher: Free Online Maze Chase Game',
   tetris: 'Tetris – Classic Block Puzzle',
+  'dots-and-boxes': 'Dots and Boxes: Free Online Game vs Computer or Friend',
 }
 
 // Shorter search descriptions where tagline + description would run long.
@@ -62,6 +63,7 @@ const GAME_DESCRIPTIONS = {
   'doodle-jump': 'Play a free Doodle Jump style game online. Bounce up notebook-paper platforms, grab springs and jetpacks, and steer with keys or touch. No sign-up.',
   'maze-muncher': 'Play Maze Muncher, a free retro maze chase game. Eat pellets, turn the tables on four bugs and beat your high score on mobile or desktop.',
   tetris: 'Play a free classic block puzzle in your browser with hold, ghost piece and five-piece preview. Keyboard and touch controls, no download needed.',
+  'dots-and-boxes': 'Play Dots and Boxes free online. Connect dots, close boxes and take extra turns against a friend or a computer on Easy, Medium or Hard. Four board sizes, no sign-up.',
 }
 
 // Extra search keywords for individual games.
@@ -71,9 +73,13 @@ const GAME_KEYWORDS = {
   'doodle-jump': ['doodle jump game', 'jumping game', 'endless jumper', 'platform jumping game', 'vertical jump game', 'mobile browser game'],
   'maze-muncher': ['maze chase game', 'retro maze game', 'dot eating game', 'pellet eating game', 'classic arcade game', 'mobile maze game'],
   tetris: ['block puzzle game', 'falling blocks game', 'classic puzzle game', 'tetromino game', 'mobile puzzle game'],
+  'dots-and-boxes': ['dots and boxes game', 'dots and boxes online', 'dots and boxes free', 'play dots and boxes', 'dots and boxes vs computer', 'dots and boxes 2 player', 'pen and paper game', 'paper and pencil game', 'two player game', 'connect the dots game', 'box game', 'classic strategy game', 'mobile puzzle game'],
 }
 
-const BASE_KEYWORDS = ['free online games', 'browser games', 'no download games', 'letbe.fun']
+const BASE_KEYWORDS = [
+  'free online games', 'browser games', 'no download games', 'letbe.fun',
+  'play online free', 'online games no sign up', 'mobile browser games', 'unblocked games', 'casual games', 'quick games to play', 'games to play when bored', 'two player games online', 'brain games', 'retro games online',
+]
 
 const absolute = (path) => `${SITE}${path === '/' ? '/' : path}`
 
@@ -102,7 +108,7 @@ export const PAGES = {
     path: '/',
     title: `${GAMES.length} Free Browser Games to Play, No Download | letbe.fun`,
     description: HOME_DESCRIPTION,
-    keywords: ['mini games', 'puzzle games', 'arcade games', 'jumping games', 'maze games', 'fun websites'],
+    keywords: ['mini games', 'puzzle games', 'arcade games', 'jumping games', 'maze games', 'fun websites', 'classic games online', 'strategy games', 'multiplayer games', 'games for kids and adults'],
     jsonLd: [
       { '@type': 'WebSite', '@id': `${SITE}/#website`, name: SITE_NAME, alternateName: 'letbe fun', url: `${SITE}/`, description: HOME_DESCRIPTION, inLanguage: 'en', publisher },
       gameList(),
@@ -112,6 +118,7 @@ export const PAGES = {
     path: '/explore',
     title: 'All Free Online Games | letbe.fun',
     description: `Browse, search and filter all ${GAMES.length} free browser games on letbe.fun: puzzle, arcade, simulation, thought experiments and tools.`,
+    keywords: ['all games', 'game list', 'best free browser games', 'new games', 'popular games online'],
     jsonLd: [{ '@type': 'CollectionPage', name: 'All games', url: absolute('/explore'), mainEntity: gameList() }],
   }),
   about: page({ path: '/about', title: 'About Us | letbe.fun', description: 'What letbe.fun is, and why it exists: a small, hand-built collection of free browser games and interactive experiments.' }),
