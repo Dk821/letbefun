@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { ABOUT, CONTACT, DISCLAIMER, FOOTER_LINKS, PRIVACY, TERMS } from '../src/data/content.js'
 import { GAMES } from '../src/data/games.meta.js'
+import { robotsTxt, sitemapXml } from './seo-files.mjs'
 import { HOME_H1, HOME_SUBHEADING, OG_IMAGE, OG_IMAGE_ALT, PAGES, SITE_NAME, gameSeo } from '../src/data/seo.js'
 
 const dist = new URL('../dist/', import.meta.url)
@@ -83,4 +84,8 @@ for (const g of GAMES) {
 // Served by Vercel with a real 404 status for any unknown URL; the app then renders NotFound.
 write('404.html', PAGES.notFound, shell('Page not found', '<p>This page wandered off.</p>'))
 
-console.log(`prerendered ${GAMES.length + 11} HTML pages`)
+// Emit robots.txt and sitemap.xml straight into the deployable output.
+writeFileSync(new URL('sitemap.xml', dist), sitemapXml())
+writeFileSync(new URL('robots.txt', dist), robotsTxt())
+
+console.log(`prerendered ${GAMES.length + 11} HTML pages, wrote robots.txt and sitemap.xml to dist`)
