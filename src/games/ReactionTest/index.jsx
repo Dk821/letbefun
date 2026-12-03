@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useGameData, useKey, useSound } from '../../hooks/index.js'
 
 const SLUG = 'reaction-test'
@@ -72,6 +72,7 @@ export default function ReactionTest() {
           <span className="mt-2 block opacity-90">{sub}</span>
         </span>
       </button>
+      {phase === 'result' && <div className="mt-3 text-center"><ShareScore slug={SLUG} result={`My reaction time was ${last} ms`} /></div>}
       <div className="mt-4 grid grid-cols-3 gap-3">
         <Stat label="Last" value={last != null ? `${last} ms` : '—'} />
         <Stat label="Avg (5)" value={avg != null ? `${avg} ms` : '—'} />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 
 const PADS = ['#22c55e', '#ef4444', '#eab308', '#3b82f6']
@@ -65,7 +65,7 @@ export default function SimonSays() {
         {phase === 'show' ? 'Watch…' : phase === 'input' ? 'Your turn' : phase === 'over' ? `Wrong! You reached round ${round}` : phase === 'wait' ? 'Nice!' : 'Repeat the pattern'}
       </p>
       {(phase === 'idle' || phase === 'over') && (
-        <div className="mt-2 text-center"><button className="btn btn-primary" onClick={start}>{phase === 'over' ? 'Try again' : 'Start'}</button></div>
+        <div className="mt-2 flex justify-center gap-2"><button className="btn btn-primary" onClick={start}>{phase === 'over' ? 'Try again' : 'Start'}</button>{phase === 'over' && <ShareScore slug="simon-says" result={`I reached round ${round}`} />}</div>
       )}
     </div>
   )

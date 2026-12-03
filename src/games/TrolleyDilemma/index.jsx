@@ -5,6 +5,7 @@ import { useGameData, useSound } from '../../hooks/index.js'
 import { SCENARIOS } from './scenarios.js'
 import Scene, { outcomeOf } from './Scene.jsx'
 import './trolley.css'
+import { ShareScore } from '../../components/ui.jsx'
 
 const OPTIONS = ['a', 'b']
 const rise = (delay) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.35 } })
@@ -154,10 +155,11 @@ function Results({ answers, onRestart }) {
           ))}
         </ol>
         <p className="mt-4 text-sm opacity-60">Totals for each scenario across your plays are saved only on this device. Nothing is uploaded.</p>
-        <div className="mt-5 text-center">
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
           <button type="button" className="tp-next" onClick={onRestart} autoFocus>
             <RotateCcw size={16} aria-hidden /> Go again
           </button>
+          <ShareScore slug="trolley-dilemma" className="tp-next" label="Share result" result={`I chose to save more lives ${more}/${SCENARIOS.length} times and to intervene ${act}/${SCENARIOS.length} times`} challenge="What would you do?" />
         </div>
       </motion.div>
     </div>

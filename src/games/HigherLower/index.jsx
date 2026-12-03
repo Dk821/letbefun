@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, RotateCcw } from 'lucide-react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 import PlayingCard, { SUITS, cardName } from './PlayingCard.jsx'
 import './cards.css'
@@ -137,9 +137,12 @@ export default function HigherLower() {
       <p className={`mt-5 min-h-14 font-display text-xl font-bold ${over ? 'text-red-500' : ''}`} aria-live="polite">{msg}</p>
       <div className="mt-2 flex justify-center gap-3">
         {over ? (
-          <button className="btn btn-primary !px-8 !py-3" onClick={reset} autoFocus>
-            <RotateCcw size={16} aria-hidden /> Play again
-          </button>
+          <>
+            <button className="btn btn-primary !px-8 !py-3" onClick={reset} autoFocus>
+              <RotateCcw size={16} aria-hidden /> Play again
+            </button>
+            <ShareScore slug="higher-lower" className="btn !px-6 !py-3" result={`I got a streak of ${streak}`} />
+          </>
         ) : (
           <>
             <button className="btn btn-primary !px-6 !py-3" disabled={stage !== 'ready'} onClick={() => guess(true)}>

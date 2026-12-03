@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useGameData, useSound } from '../../hooks/index.js'
 
 const N = 5
@@ -51,7 +51,7 @@ export default function LightsOut() {
         ))}
       </div>
       <p className="mt-3 text-center font-display text-xl font-bold" aria-live="polite">{done ? `💡 All dark in ${moves} moves!` : 'Turn every light off'}</p>
-      <div className="mt-2 text-center"><button className={`btn ${done ? 'btn-primary' : ''}`} onClick={next}>New puzzle</button></div>
+      <div className="mt-2 flex justify-center gap-2"><button className={`btn ${done ? 'btn-primary' : ''}`} onClick={next}>New puzzle</button>{done && <ShareScore slug="lights-out" result={`I turned all the lights off in ${moves} moves`} />}</div>
     </div>
   )
 }

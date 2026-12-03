@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Clock, Layers, MousePointerClick, Pause, Play, RotateCcw, Sparkles, Trophy } from 'lucide-react'
 import { useGameData, useSound, useStopwatch } from '../../hooks/index.js'
+import { ShareScore } from '../../components/ui.jsx'
 
 const EMOJI = ['🦊', '🐙', '🌵', '🍄', '🚀', '🎸', '🍩', '🧊', '🦉', '🪐', '🍋', '🎲']
 const SIZES = { small: { label: '4 × 3', pairs: 6, cols: 4 }, medium: { label: '4 × 4', pairs: 8, cols: 4 }, large: { label: '6 × 4', pairs: 12, cols: 6 } }
@@ -210,6 +211,7 @@ export default function MemoryCards() {
                 <button type="button" className="btn btn-primary mt-4 w-full !shadow-none" onClick={() => reset()} autoFocus>
                   <RotateCcw size={15} aria-hidden /> Play again
                 </button>
+                <ShareScore slug="memory-cards" className="btn mt-2 w-full" result={`I cleared the ${SIZES[size].label} board in ${moves} moves and ${secs}s`} />
               </div>
             </motion.div>
           )}

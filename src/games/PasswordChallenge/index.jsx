@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { useBestScore } from '../../hooks/index.js'
 import { RULES } from './rules.js'
+import { ShareScore } from '../../components/ui.jsx'
 
 export default function PasswordChallenge() {
   const [pw, setPw] = useState('')
@@ -68,6 +69,7 @@ export default function PasswordChallenge() {
             <input className="field mt-2 font-mono" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" spellCheck={false} />
           </label>
           {won && <p className="mt-3 font-display text-2xl font-bold text-[#16a34a]" role="status">🎉 Password accepted. You are now very secure.</p>}
+          {won && <ShareScore slug="password-challenge" className="btn mt-3" result={`I passed all ${RULES.length} rules`} />}
         </div>
       )}
       <p className="mt-6 text-xs text-muted">Nothing you type is stored or sent anywhere. Please don’t use real passwords here.</p>

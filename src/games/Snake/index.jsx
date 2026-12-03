@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Pause, Play, RotateCcw, Settings2 } from 'lucide-react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useGameData, useInterval, useKey, useSound } from '../../hooks/index.js'
 import Board from './Board.jsx'
 import Menu from './Menu.jsx'
@@ -158,6 +158,7 @@ export default function Snake() {
                 <button type="button" className="btn btn-primary" onClick={status === 'paused' ? resume : start} autoFocus>
                   {status === 'paused' ? <><Play size={16} aria-hidden /> Resume</> : <><RotateCcw size={16} aria-hidden /> Play again</>}
                 </button>
+                {status === 'over' && <ShareScore slug="snake" result={`I scored ${game.score}`} />}
                 <button type="button" className="btn" onClick={() => setStatus('menu')}>
                   <Settings2 size={16} aria-hidden /> Options
                 </button>

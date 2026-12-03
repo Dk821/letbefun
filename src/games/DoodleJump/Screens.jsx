@@ -3,6 +3,7 @@
 import { useMemo } from 'react'
 import { Pause, Volume2, VolumeX, X } from 'lucide-react'
 import { layoutText } from './lettering.js'
+import { ShareScore } from '../../components/ui.jsx'
 
 const SKETCH = 'border-[2.5px] border-[#1d1b18] text-[#1d1b18] [border-radius:255px_18px_225px_18px/18px_225px_18px_255px]'
 const BUTTON = `${SKETCH} flex w-full max-w-52 cursor-pointer items-center justify-center px-6 py-3 shadow-[3px_4px_0_#1d1b18] transition-transform hover:-rotate-1 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_2px_0_#1d1b18] focus-visible:outline-offset-4`
@@ -116,6 +117,7 @@ export function GameOverScreen({ score, best, isRecord, onRestart, onMenu, onExi
         ))}
       </dl>
       <Button label="Restart" primary autoFocus onClick={onRestart} />
+      <ShareScore slug="doodle-jump" className={`${BUTTON} gap-2 bg-[#fffdf6] text-sm font-extrabold uppercase`} result={`I scored ${score}`} />
       <Button label="Menu" onClick={onMenu} />
       {onExit && <Button label="Exit" onClick={onExit} />}
     </Modal>

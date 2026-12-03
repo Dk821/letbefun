@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, Trophy } from 'lucide-react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useGameData, useSound } from '../../hooks/index.js'
 
 const LEVELS = {
@@ -107,8 +107,9 @@ export default function NumberGuessing() {
           <li key={g.n} className="chip font-mono">{g.n} {g.hint === 'higher' ? '↑' : g.hint === 'lower' ? '↓' : '✓'}</li>
         ))}
       </ul>
-      <div className="mt-5 flex gap-2">
+      <div className="mt-5 flex flex-wrap gap-2">
         <button className="btn" onClick={() => start(level)}>{over ? 'Play again' : 'New number'}</button>
+        {over && <ShareScore slug="number-guess" result={won ? `I found the number (1–${cfg.max}) in ${guesses.length} guesses` : `I ran out of tries on ${cfg.label}`} />}
         <button className="btn btn-ghost" onClick={() => setLevel(null)}>Change difficulty</button>
       </div>
     </div>

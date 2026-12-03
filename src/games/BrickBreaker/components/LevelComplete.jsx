@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Menu, RotateCcw, Star } from 'lucide-react'
-import { Stat } from '../../../components/ui.jsx'
+import { ShareScore, Stat } from '../../../components/ui.jsx'
 import { LEVELS } from '../data/levels.js'
 import Overlay from './Overlay.jsx'
 
@@ -27,6 +27,7 @@ export default function LevelComplete({ result, onNext, onReplay, onMenu }) {
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         <button type="button" className="btn btn-primary" onClick={onNext} data-autofocus>Next level <ArrowRight size={16} aria-hidden /></button>
         <button type="button" className="btn" onClick={onReplay}><RotateCcw size={16} aria-hidden /> Replay</button>
+        <ShareScore slug="brick-breaker" result={`I beat level ${result.level} with ${result.total.toLocaleString()} points`} />
         <button type="button" className="btn btn-ghost" onClick={onMenu}><Menu size={16} aria-hidden /> Main menu</button>
       </div>
     </Overlay>

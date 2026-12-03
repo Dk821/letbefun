@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 
 const TOTAL = 20
@@ -48,6 +48,7 @@ export default function AimTrainer() {
             <div>
               <p className="font-display text-3xl font-extrabold">{state === 'over' ? `${(result / 1000).toFixed(2)}s · ${Math.round(result / TOTAL)} ms/target` : 'Hit 20 targets fast'}</p>
               <button className="btn btn-primary mt-4" onClick={start}>{state === 'over' ? 'Try again' : 'Start'}</button>
+              {state === 'over' && <ShareScore slug="aim-trainer" className="btn ml-2 mt-4" result={`I hit ${TOTAL} targets in ${(result / 1000).toFixed(2)}s`} />}
             </div>
           </div>
         )}

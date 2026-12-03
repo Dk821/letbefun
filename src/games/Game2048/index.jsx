@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useKey } from '../../hooks/index.js'
 
 const empty = () => Array.from({ length: 4 }, () => Array(4).fill(0))
@@ -96,9 +96,10 @@ export default function Game2048() {
           <div className="absolute inset-0 grid place-items-center rounded-2xl bg-bg/75 text-center">
             <div>
               <p className="font-display text-3xl font-extrabold">{stuck ? 'No moves left' : 'You made 2048!'}</p>
-              <div className="mt-4 flex justify-center gap-2">
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {!stuck && <button className="btn" onClick={() => setKeepGoing(true)}>Keep going</button>}
                 <button className="btn btn-primary" onClick={reset}>New game</button>
+                <ShareScore slug="game-2048" result={has2048 ? `I made the 2048 tile with ${score} points` : `I scored ${score}`} />
               </div>
             </div>
           </div>

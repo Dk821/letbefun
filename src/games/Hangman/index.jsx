@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, Heart, Lightbulb, Tag } from 'lucide-react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useGameData, useKey, useSound } from '../../hooks/index.js'
 import Scene from './Scene.jsx'
 import { pickWord } from './words.js'
@@ -133,6 +133,7 @@ export default function Hangman() {
               <button type="button" className="btn btn-primary mt-2 !px-8 !py-3" onClick={again} autoFocus>
                 Next word <ArrowRight size={16} aria-hidden />
               </button>
+              <ShareScore slug="hangman" className="btn ml-2 mt-2 !py-3" result={won ? `I solved a word with ${left} lives left (streak ${streak.now})` : 'I ran out of lives'} />
             </div>
           )}
         </div>

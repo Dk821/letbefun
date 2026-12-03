@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Eye, RotateCcw } from 'lucide-react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 
 /** Shown when a game ends. Escape or "View board" closes it without restarting. */
 export default function ResultPopup({ won, record, time, best, onRestart, onClose }) {
@@ -61,6 +61,7 @@ export default function ResultPopup({ won, record, time, best, onRestart, onClos
         >
           <RotateCcw size={18} aria-hidden /> Play again
         </motion.button>
+        <ShareScore slug="minesweeper" className="btn mt-2 w-full" result={won ? `I cleared the board in ${time}s` : `I hit a mine after ${time}s`} />
         <button type="button" className="btn mt-2 w-full" onClick={onClose}>
           <Eye size={16} aria-hidden /> View board
         </button>

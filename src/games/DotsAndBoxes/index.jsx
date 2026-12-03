@@ -1,6 +1,6 @@
 import { Bot, FilePlus2, Play, RotateCcw, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useGameData, useSound } from '../../hooks/index.js'
 import { soundStore, useStore } from '../../services/storage/index.js'
 import { chooseMove, DIFFICULTIES } from './ai.js'
@@ -232,6 +232,7 @@ export default function DotsAndBoxes({ onExit }) {
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
                   <button className="btn btn-primary" onClick={restart} autoFocus><RotateCcw size={15} aria-hidden /> Play again</button>
                   <button className="btn" onClick={toMenu}><FilePlus2 size={15} aria-hidden /> New game</button>
+                  <ShareScore slug={SLUG} result={game.winner === 'draw' ? `I drew ${s1}–${s2}` : !vsCpu ? `We finished a match ${s1}–${s2}` : game.winner === 1 ? `I beat the computer ${s1}–${s2}` : `I played the computer to ${s1}–${s2}`} />
                 </div>
               </div>
             </div>

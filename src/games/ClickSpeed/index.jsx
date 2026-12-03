@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 
 const DURATIONS = [5, 10, 30]
@@ -59,7 +59,7 @@ export default function ClickSpeed() {
         style={{ background: state === 'run' ? 'color-mix(in srgb, var(--game) 35%, var(--card))' : 'var(--soft)' }}>
         {state === 'idle' ? 'Click to start' : state === 'run' ? 'CLICK!' : `${cps.toFixed(2)} CPS`}
       </button>
-      {state === 'over' && <div className="mt-4 text-center"><button className="btn btn-primary" onClick={() => reset()}>Try again</button></div>}
+      {state === 'over' && <div className="mt-4 flex justify-center gap-2"><button className="btn btn-primary" onClick={() => reset()}>Try again</button><ShareScore slug="click-speed" result={`I clicked ${cps.toFixed(2)} times per second (${dur}s test)`} /></div>}
     </div>
   )
 }

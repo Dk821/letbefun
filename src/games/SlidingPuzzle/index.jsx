@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 
 const solved = (n) => [...Array(n * n - 1).keys()].map((i) => i + 1).concat(0)
@@ -64,6 +64,7 @@ export default function SlidingPuzzle() {
         ))}
       </div>
       <p className="mt-3 text-center font-display text-xl font-bold" aria-live="polite">{done ? `🎉 Solved in ${moves} moves` : ''}</p>
+      {done && <div className="mt-2 text-center"><ShareScore slug="sliding-puzzle" result={`I solved the ${size}×${size} puzzle in ${moves} moves`} /></div>}
     </div>
   )
 }

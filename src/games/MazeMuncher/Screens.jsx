@@ -3,8 +3,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Pause, Volume2, VolumeX } from 'lucide-react'
 import { textPixels, textWidth } from './pixelFont.js'
 import { SPRITE, drawBug, drawHero } from './sprites.js'
+import { ShareScore } from '../../components/ui.jsx'
 
 const BUTTON = 'cursor-pointer border-2 bg-black px-4 py-2.5 transition-colors focus-visible:outline-offset-4'
+
+const SHARE = `${BUTTON} flex w-full max-w-52 items-center justify-center gap-2 border-[#2f6bff] font-mono text-sm font-bold uppercase text-white hover:bg-[#0a1166]`
 
 export function PixelText({ text, className = '', color = '#fff' }) {
   const d = useMemo(() => textPixels(text).map(([x, y]) => `M${x} ${y}h1v1h-1z`).join(''), [text])
@@ -212,6 +215,7 @@ export function CompleteScreen({ level, score, onNext }) {
       <p className="font-mono text-sm">Level {level} complete</p>
       <p className="font-mono text-lg font-bold">Score: {score}</p>
       <Button label="Next level" primary autoFocus onClick={onNext} />
+      <ShareScore slug="maze-muncher" className={SHARE} result={`I cleared level ${level} with ${score} points`} />
     </Panel>
   )
 }
@@ -225,6 +229,7 @@ export function GameOverScreen({ score, level, best, isRecord, onRestart, onMenu
         High score: {best} · Level {level}
       </p>
       <Button label="Restart" primary autoFocus onClick={onRestart} />
+      <ShareScore slug="maze-muncher" className={SHARE} result={`I scored ${score} and reached level ${level}`} />
       <Button label="Menu" onClick={onMenu} />
     </Panel>
   )

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 import { scoreCircle } from './score.js'
 
@@ -105,6 +105,7 @@ export default function PerfectCircle() {
           <>
             <p className="font-display text-4xl font-extrabold">{result.score.toFixed(1)}%</p>
             <p className="text-muted">{verdict(result.score)} Green dashes show your best-fit circle.</p>
+            <ShareScore slug="perfect-circle" className="btn mt-3" result={`I drew a ${result.score.toFixed(1)}% perfect circle`} />
           </>
         )}
         {!result && <p className="text-muted">Press, drag and draw a full circle. Mouse, touch and pen all work.</p>}

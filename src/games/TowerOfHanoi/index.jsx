@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 
 const init = (n) => [Array.from({ length: n }, (_, i) => n - i), [], []]
@@ -59,6 +59,7 @@ export default function TowerOfHanoi() {
         ))}
       </div>
       <p className="mt-3 text-center font-display text-xl font-bold" aria-live="polite">{done ? `🏆 Solved in ${moves} moves${moves === min ? ' — perfect!' : ''}` : 'Move the whole stack to the right peg'}</p>
+      {done && <div className="mt-2 text-center"><ShareScore slug="tower-of-hanoi" result={`I solved ${n} discs in ${moves} moves`} /></div>}
     </div>
   )
 }

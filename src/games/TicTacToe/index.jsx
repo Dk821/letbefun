@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useGameData, useSound } from '../../hooks/index.js'
 
 const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
@@ -88,7 +88,7 @@ export default function TicTacToe() {
       <p className="mt-3 text-center font-display text-xl font-bold" aria-live="polite">
         {res ? (res.w === 'draw' ? "It's a draw" : res.w === 'X' ? 'You win!' : 'AI wins') : busy ? 'AI is thinking…' : 'Your turn (X)'}
       </p>
-      {res && <div className="mt-2 text-center"><button className="btn btn-primary" onClick={reset}>Play again</button></div>}
+      {res && <div className="mt-2 flex justify-center gap-2"><button className="btn btn-primary" onClick={reset}>Play again</button><ShareScore slug="tic-tac-toe" result={`${res.w === 'X' ? 'I won' : res.w === 'O' ? 'I lost' : 'I drew'} against the ${hard ? 'unbeatable' : 'easy'} AI (record ${tally.w}W ${tally.d}D ${tally.l}L)`} /></div>}
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { Home, Play, RotateCcw, Trophy } from 'lucide-react'
 import Logo from './Logo.jsx'
 import { KeyHelp } from './Panels.jsx'
+import { ShareScore } from '../../components/ui.jsx'
 
 const format = (n) => n.toLocaleString('en-US')
 
@@ -95,6 +96,7 @@ export function GameOverScreen({ score, lines, level, best, isRecord, onRestart,
           <Button primary onClick={onRestart}>
             <RotateCcw size={16} aria-hidden /> Play again
           </Button>
+          <ShareScore slug="tetris" className="btn w-full" result={`I scored ${format(score)} (${lines} lines, level ${level})`} />
           <Button onClick={onMenu}>
             <Home size={16} aria-hidden /> Menu
           </Button>

@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { useGameData } from '../../hooks/index.js'
 import { ITEMS, FORTUNE, money } from './items.js'
+import { ShareScore } from '../../components/ui.jsx'
 
 export default function SpendMoney() {
   const [qty, setQty] = useGameData('spend-the-fortune', 'qty', {}, (v) => v && typeof v === 'object' && !Array.isArray(v))
@@ -29,6 +30,7 @@ export default function SpendMoney() {
           <div className="h-full bg-white" style={{ width: `${(balance / FORTUNE) * 100}%` }} />
         </div>
         {balance === 0 && <p className="mt-1 font-semibold" role="status">🎉 You spent every last dollar. Impressive and slightly worrying.</p>}
+        {balance === 0 && <ShareScore slug="spend-the-fortune" className="btn btn-sm mt-2" label="Share" result="I spent every last fictional dollar" challenge="Can you?" />}
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-5 py-5 lg:flex-row lg:gap-6">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useBestScore, useKey, useSound } from '../../hooks/index.js'
+import { ShareScore } from '../../components/ui.jsx'
 
 const W = 320, H = 480, G = 0.45, FLAP = -7.2, GAP = 130, PW = 52, BX = 80
 
@@ -129,6 +130,7 @@ export default function FlappyBird() {
           <div className="pointer-events-none absolute inset-x-0 top-1/3 text-center">
             <p className="font-display text-3xl font-extrabold text-white drop-shadow-lg">{ui.state === 'over' ? `Game over · ${ui.score}` : 'Tap to flap'}</p>
             <p className="text-white/90 drop-shadow">{ui.state === 'over' ? 'Tap to retry' : 'Space or click'}</p>
+            {ui.state === 'over' && <ShareScore slug="flappy-bird" className="btn pointer-events-auto mt-6" result={`I scored ${ui.score}`} />}
           </div>
         )}
       </div>

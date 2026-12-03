@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useCountdown } from '../../hooks/index.js'
 
 const WORDS = 'the quick brown fox jumps over a lazy dog while seven tiny robots build a lighthouse near the quiet river and every morning the wind carries stories from distant mountains across empty fields where old trains rest beneath wide skies we gather small stones paint them blue and line them along the window to remember how bright the summer was people say patience is a skill but it feels more like a habit grown slowly like moss on a wall keep typing and let your fingers find the rhythm without looking down'.split(' ')
@@ -116,6 +116,7 @@ export default function TypingTest() {
             <p className="font-display text-2xl font-bold">{stats.wpm} WPM · {stats.acc}% accuracy</p>
             <p className="text-sm text-muted">{stats.correct} correct characters in {duration} seconds{stats.wpm >= (best ?? 0) ? ' — a new personal best!' : '.'}</p>
             <button className="btn btn-primary mt-3" onClick={() => restart()}>Try again</button>
+            <ShareScore slug="typing-test" className="btn ml-2 mt-3" result={`I typed ${stats.wpm} WPM with ${stats.acc}% accuracy`} />
           </div>
         )}
       </div>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, Share2, Check, Play, Clock } from 'lucide-react'
 import { favoritesStore, toggleFavorite, useStore } from '../services/storage/index.js'
-import { iconSrc } from '../data/games.meta.js'
+import { getMeta, iconSrc } from '../data/games.meta.js'
 
 export function Loader({ label = 'Loading…', className = 'py-24' }) {
   const [slow, setSlow] = useState(false)
@@ -62,21 +62,23 @@ export function FavoriteButton({ slug, className = '' }) {
   )
 }
 
-export function ShareButton({ title, text, path, iconOnly = false, className = 'btn btn-ghost btn-sm', label = 'Share' }) {
+export function ShareButton({ title, text, path, iconOnly = false, className = 'btn btn-ghost btn-sm', label = 'Share', copyText = false }) {
   const [done, setDone] = useState(false)
   async function share() {
     const url = window.location.origin + path
+    // With copyText, the clipboard fallback keeps the message (e.g. a score) along with the link.
+    const copy = copyText ? `${text} ${url}` : url
     try {
       if (navigator.share) {
         await navigator.share({ title, text, url })
         return
       }
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(copy)
     } catch (e) {
       if (e?.name === 'AbortError') return
       try {
         const ta = document.createElement('textarea')
-        ta.value = url
+        ta.value = copy
         document.body.appendChild(ta)
         ta.select()
         document.execCommand('copy')
@@ -88,12 +90,19 @@ export function ShareButton({ title, text, path, iconOnly = false, className = '
     setDone(true)
     setTimeout(() => setDone(false), 1800)
   }
+  const copied = copyText ? 'Score copied' : 'Link copied'
   return (
-    <button type="button" className={className} onClick={share} aria-label={iconOnly ? label : undefined} title={iconOnly ? (done ? 'Link copied' : label) : undefined}>
+    <button type="button" className={className} onClick={share} aria-label={iconOnly ? label : undefined} title={iconOnly ? (done ? copied : label) : undefined}>
       {done ? <Check size={15} aria-hidden /> : <Share2 size={15} aria-hidden />}
-      <span className={iconOnly ? 'sr-only' : undefined} aria-live="polite">{done ? 'Link copied' : iconOnly ? '' : label}</span>
+      <span className={iconOnly ? 'sr-only' : undefined} aria-live="polite">{done ? copied : iconOnly ? '' : label}</span>
     </button>
   )
+}
+
+/** Share button for end-of-game screens. `result` is a sentence such as "I scored 120". */
+export function ShareScore({ slug, result, challenge = 'Can you beat it?', className = 'btn', label = 'Share score' }) {
+  const { title } = getMeta(slug)
+  return <ShareButton copyText className={className} label={label} title={`${title} — letbe.fun`} text={`${result} in ${title} on letbe.fun! ${challenge}`} path={`/games/${slug}`} />
 }
 
 // Decorative: the game title is always written next to the icon.

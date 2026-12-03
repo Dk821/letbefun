@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useInterval, useSound } from '../../hooks/index.js'
 
 const TIME = 30
@@ -61,6 +61,7 @@ export default function WhackAMole() {
             <div>
               <p className="font-display text-3xl font-extrabold">{state === 'over' ? `Time! ${score} whacks` : 'Whack-a-Mole'}</p>
               <button className="btn btn-primary mt-4" onClick={start}>{state === 'over' ? 'Play again' : 'Start'}</button>
+              {state === 'over' && <ShareScore slug="whack-a-mole" className="btn ml-2 mt-4" result={`I got ${score} whacks`} />}
             </div>
           </div>
         )}

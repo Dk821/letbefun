@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Stat } from '../../components/ui.jsx'
+import { ShareScore, Stat } from '../../components/ui.jsx'
 import { useBestScore, useSound } from '../../hooks/index.js'
 import Menu from './Menu.jsx'
 
@@ -78,9 +78,10 @@ export default function ColorGuessing() {
         <p className="text-5xl" aria-hidden>{state.score >= 8 ? '🏆' : state.score >= 5 ? '👍' : '🎨'}</p>
         <h2 id="color-guess-score" className="mt-2 text-3xl font-bold">{state.score} / {ROUNDS}</h2>
         <p className="text-muted">Best: {best} / {ROUNDS}</p>
-        <div className="mt-5 flex justify-center gap-2">
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
           <button className="btn btn-primary !shadow-none" onClick={start}>Play again</button>
           <button className="btn" onClick={() => setState(null)}>Settings</button>
+          <ShareScore slug="color-guess" result={`I scored ${state.score}/${ROUNDS}`} />
         </div>
       </div>
     )

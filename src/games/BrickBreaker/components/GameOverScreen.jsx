@@ -1,5 +1,5 @@
 import { LogOut, Menu, RotateCcw, Trophy } from 'lucide-react'
-import { Stat } from '../../../components/ui.jsx'
+import { ShareScore, Stat } from '../../../components/ui.jsx'
 import { DIFFICULTIES, MODES } from '../data/constants.js'
 import Overlay from './Overlay.jsx'
 
@@ -26,6 +26,7 @@ export default function GameOverScreen({ result, best, isRecord, onRestart, onMe
         <button type="button" className="btn btn-primary" onClick={onRestart} data-autofocus>
           <RotateCcw size={16} aria-hidden /> {result.victory ? 'Play again' : 'Restart'}
         </button>
+        <ShareScore slug="brick-breaker" result={`I scored ${result.score.toLocaleString()}`} />
         <button type="button" className="btn" onClick={onMenu}><Menu size={16} aria-hidden /> Main menu</button>
         <button type="button" className="btn btn-ghost" onClick={onExit}><LogOut size={16} aria-hidden /> Back to game page</button>
       </div>
