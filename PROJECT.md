@@ -17,7 +17,7 @@ Production domain: `https://www.letbe.fun` (made by madgen.space).
 | Styling | Tailwind CSS 4, `src/styles/index.css`, `src/styles/mobile.css` |
 | Animation | Framer Motion |
 | Icons | Lucide React |
-| Analytics | Google Tag Manager (`GTM-PMBRK3CS`), Vercel Web Analytics |
+| Analytics | Google Tag Manager (`GTM-WH3CJ86T`), Vercel Web Analytics |
 | Hosting | Vercel |
 
 ```bash
