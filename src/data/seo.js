@@ -51,6 +51,7 @@ const GAME_TITLES = {
   'maze-muncher': 'Maze Muncher: Free Online Maze Chase Game',
   tetris: 'Tetris – Classic Block Puzzle',
   'dots-and-boxes': 'Dots and Boxes: Free Online Game vs Computer or Friend',
+  'sticky-knife': 'Sticky Knife: Free Online Knife Throwing Game',
 }
 
 // Shorter search descriptions where tagline + description would run long.
@@ -64,6 +65,7 @@ const GAME_DESCRIPTIONS = {
   'maze-muncher': 'Play Maze Muncher, a free retro maze chase game. Eat pellets, turn the tables on four bugs and beat your high score on mobile or desktop.',
   tetris: 'Play a free classic block puzzle in your browser with hold, ghost piece and five-piece preview. Keyboard and touch controls, no download needed.',
   'dots-and-boxes': 'Play Dots and Boxes free online. Connect dots, close boxes and take extra turns against a friend or a computer on Easy, Medium or Hard. Four board sizes, no sign-up.',
+  'sticky-knife': 'Play Sticky Knife free online. Throw knives into a spinning target, dodge the blades, collect apples and beat 30 stages on mobile or desktop.',
 }
 
 // Extra search keywords for individual games.
@@ -74,6 +76,7 @@ const GAME_KEYWORDS = {
   'maze-muncher': ['maze chase game', 'retro maze game', 'dot eating game', 'pellet eating game', 'classic arcade game', 'mobile maze game'],
   tetris: ['block puzzle game', 'falling blocks game', 'classic puzzle game', 'tetromino game', 'mobile puzzle game'],
   'dots-and-boxes': ['dots and boxes game', 'dots and boxes online', 'dots and boxes free', 'play dots and boxes', 'dots and boxes vs computer', 'dots and boxes 2 player', 'pen and paper game', 'paper and pencil game', 'two player game', 'connect the dots game', 'box game', 'classic strategy game', 'mobile puzzle game'],
+  'sticky-knife': ['sticky knife game', 'knife throwing game', 'knife hit game online', 'throw the knife game', 'one tap arcade game', 'timing game', 'mobile knife game'],
 }
 
 const BASE_KEYWORDS = [

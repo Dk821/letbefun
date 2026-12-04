@@ -295,6 +295,20 @@ export const GAMES = [
       'Against the computer, Easy plays loosely, Medium avoids giving boxes away and Hard plays long chains and the endgame carefully.',
     ],
   },
+  {
+    slug: 'sticky-knife', folder: 'StickyKnife', title: 'Sticky Knife', emoji: '🔪', color: '#0f8a8f', startColor: '#f0a43a', category: 'Arcade',
+    tagline: 'Throw knives into a spinning target. Never hit another.',
+    description: 'Time every throw to fill a rotating wooden target with knives, slice the apples around it and fight through 30 stages with spinning bosses and tricky direction changes.',
+    minutes: 5, added: '2026-12-04', featured: true,
+    instructions: [
+      'Press Play. Click or tap anywhere in the play field, or press Space, to throw a knife.',
+      'Stick every knife into the spinning wood to clear the stage. The icons on the left show how many are left.',
+      'Hitting a knife that is already there, or an iron stud, ends the game.',
+      'Knock down apples for bonus points. Spend 5 apples to continue after a miss.',
+      'Every fifth stage is a boss. The target changes speed and direction as you climb through 30 stages.',
+      'Press Escape, P or the Pause button to pause. Unlocked stages and apples are saved on this device.',
+    ],
+  },
 ]
 
 export const getMeta = (slug) => GAMES.find((g) => g.slug === slug)
