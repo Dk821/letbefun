@@ -18,6 +18,12 @@ const SCENES = {
   promise: { main: 5, side: 1, a: 'side', b: 'main' },
   many: { main: 5, crowd: true, side: 1, a: 'side', b: 'main' },
   delay: { main: 5, side: 1, a: 'chance', b: 'main' },
+  villain: { main: 5, side: 1, sideKind: 'villain', a: 'side', b: 'main' },
+  trespass: { main: 5, side: 1, sign: true, a: 'side', b: 'main' },
+  volunteer: { main: 5, drop: 'big', from: 'bridge', says: 'push me', a: 'drop', b: 'main' },
+  genius: { main: 5, side: 1, sideKind: 'genius', a: 'side', b: 'main' },
+  dogs: { main: 5, mainKind: 'dog', side: 1, a: 'side', b: 'main' },
+  programmer: { main: 5, side: 1, mystery: true, a: 'side', b: 'main' },
 }
 
 /** Where the choice ends up. `luck` (0 to 1) decides the uncertain switch. */
@@ -40,7 +46,9 @@ function Person({ kind = 'adult' }) {
   const scale = kind === 'child' ? 0.68 : kind === 'big' ? 1.25 : 1
   return (
     <g transform={`scale(${scale})`}>
-      {kind === 'robot' ? (
+      {kind === 'dog' ? (
+        <path d="M-8-11H3L4-19L5-23L7-19L11-16L10-13H6L3-9H-8ZM-8-11L-11-18M-7-9V0M-4-9V0M0-9V0M3-9V0" strokeWidth="2" />
+      ) : kind === 'robot' ? (
         <>
           <rect x="-6" y="-38" width="12" height="11" rx="1.5" />
           <path d="M0-38V-43M-3-33H-2M2-33H3M-5-27H5V-12H-5ZM-5-24L-10-15M5-24L10-15M-3-12V0M3-12V0" />
@@ -53,6 +61,8 @@ function Person({ kind = 'adult' }) {
         </>
       )}
       {kind === 'friend' && <path d="M0-45C-9-51-5-58 0-53C5-58 9-51 0-45Z" fill="currentColor" />}
+      {kind === 'villain' && <path d="M-10-37H10M-6-37V-49H6V-37Z" fill="currentColor" />}
+      {kind === 'genius' && <path d="M0-57A5 5 0 0 1 3-48V-45H-3V-48A5 5 0 0 1 0-57ZM-11-52H-8M8-52H11M-8-60L-6-58M8-60L6-58" />}
     </g>
   )
 }
@@ -132,6 +142,11 @@ export default function Scene({ id, result }) {
           {cfg.crowd && <Label x={338} y={101}>× 1,000,000</Label>}
           {cfg.side && <Victim x={326} y={76} hit={result === 'side'} delay={arrive} kind={cfg.sideKind} />}
           {cfg.mystery && !result && <Label x={348} y={52}>?</Label>}
+          {cfg.sign && (
+            <g>
+              <path d="M272 150V112M272 82L288 112H256ZM272 93V101M272 106V107" />
+            </g>
+          )}
 
           {cfg.drop && (
             <motion.g
@@ -145,6 +160,7 @@ export default function Scene({ id, result }) {
             >
               <Person kind={cfg.drop} />
               {cfg.drop === 'you' && !result && <Label x={0} y={-46}>you</Label>}
+              {cfg.says && !result && <Label x={58} y={-30}>“{cfg.says}”</Label>}
             </motion.g>
           )}
 

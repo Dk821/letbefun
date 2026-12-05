@@ -42,10 +42,10 @@ export const GAMES = [
   },
   {
     slug: 'trolley-dilemma', folder: 'TrolleyDilemma', title: 'Trolley Problems', emoji: '🚃', color: '#8b5cf6', category: 'Thought',
-    tagline: 'Twelve fictional moral dilemmas. Pick a side.',
+    tagline: 'Eighteen fictional moral dilemmas. Pick a side.',
     description: 'Make hard (fictional) choices and see what your answers say about your leanings. Choices are saved only on this device.',
-    minutes: 6, added: '2026-11-09', featured: true,
-    instructions: ['Read the scenario and choose one of the two options.', 'After all twelve, see your tendencies.', 'All scenarios are fictional. There are no right answers.'],
+    minutes: 8, added: '2026-11-09', featured: true,
+    instructions: ['Read the scenario and choose one of the two options.', 'After all eighteen, see your tendencies.', 'All scenarios are fictional. There are no right answers.'],
   },
   {
     slug: 'scale-of-the-universe', folder: 'ScaleOfUniverse', title: 'Scale of Everything', emoji: '🔭', color: '#14b8a6', category: 'Thought',

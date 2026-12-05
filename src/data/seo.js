@@ -21,7 +21,7 @@ const GAME_TITLES = {
   'spend-the-fortune': 'Spend the Fortune: Spend $100 Billion Game',
   'perfect-circle': 'Draw a Perfect Circle: Free Online Test',
   'deep-sea': 'Deep Sea Descent: Scroll to the Ocean Floor',
-  'trolley-dilemma': 'Trolley Problem Game: 12 Moral Dilemmas',
+  'trolley-dilemma': 'Trolley Problem Game: 18 Moral Dilemmas',
   'scale-of-the-universe': 'Scale of the Universe: Interactive Zoom',
   'money-clicker': 'Coin Clicker: Free Online Idle Game',
   'reaction-test': 'Reaction Time Test: How Fast Are You?',
@@ -58,7 +58,7 @@ const GAME_TITLES = {
 const GAME_DESCRIPTIONS = {
   'deep-sea': 'Scroll 11 km from sunlit shallows to the Challenger Deep. Meet 41 creatures and records, with live pressure, temperature and light readings.',
   'password-challenge': 'A password field with increasingly unreasonable rules. Type a password that satisfies every rule. Nothing you type ever leaves your device.',
-  'trolley-dilemma': 'Twelve fictional moral dilemmas. Pick a side, then see what your choices say about your leanings. Choices are saved only on this device.',
+  'trolley-dilemma': 'Eighteen fictional moral dilemmas. Pick a side, then see what your choices say about your leanings. Choices are saved only on this device.',
   'space-impact': 'Play a free retro space shooter in your browser. Blast enemy fleets, beat bosses and dodge asteroids on desktop or mobile. No download needed.',
   'brick-breaker': 'Play Brick Breaker online for free. Destroy colorful bricks, collect power-ups, complete levels and beat your highest score. No download required.',
   'doodle-jump': 'Play a free Doodle Jump style game online. Bounce up notebook-paper platforms, grab springs and jetpacks, and steer with keys or touch. No sign-up.',
