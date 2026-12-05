@@ -1,5 +1,5 @@
 import { FOOTER_LINKS } from '../data/content.js'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ArrowUp, Moon, Sun, Settings } from 'lucide-react'
 import { MotionConfig } from 'framer-motion'
@@ -8,30 +8,32 @@ import SuggestGame from '../components/SuggestGame.jsx'
 
 function useApplyTheme() {
   const theme = useStore(themeStore)
+  // Kept in state so the toggle's icon and click handler update after the class changes.
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
     const apply = () => {
       const dark = theme === 'dark' || (theme === 'system' && mq.matches)
       document.documentElement.classList.toggle('dark', dark)
+      setDark(dark)
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#15140f' : '#faf7f0')
     }
     apply()
     mq.addEventListener?.('change', apply)
     return () => mq.removeEventListener?.('change', apply)
   }, [theme])
-  return theme
+  return { theme, dark }
 }
 
 const navCls = ({ isActive }) =>
   `rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:text-ink ${isActive ? 'bg-soft text-ink' : 'text-muted'}`
 
 export default function MainLayout() {
-  const theme = useApplyTheme()
+  const { theme, dark } = useApplyTheme()
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
-  const dark = document.documentElement.classList.contains('dark')
 
   return (
     <MotionConfig reducedMotion="user">

@@ -1,6 +1,9 @@
 // Pure metadata (no JSX) so build scripts such as the sitemap generator can import it.
 export const CATEGORIES = ['Creative', 'Puzzle', 'Simulation', 'Thought', 'Arcade', 'Tools']
 
+/** Case-insensitive search over a game's title, tagline and category. An empty query matches all. */
+export const matchesQuery = (g, q) => `${g.title} ${g.tagline} ${g.category}`.toLowerCase().includes(q.trim().toLowerCase())
+
 export const GAMES = [
   {
     slug: 'infinite-craft', folder: 'InfiniteCraft', title: 'Element Alchemy', emoji: '⚗️', color: '#7c5cff', category: 'Creative',

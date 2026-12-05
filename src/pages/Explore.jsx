@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search } from 'lucide-react'
-import { CATEGORIES, GAMES } from '../data/games.meta.js'
+import { CATEGORIES, GAMES, matchesQuery } from '../data/games.meta.js'
 import { GameCard } from '../components/ui.jsx'
 import { PAGES } from '../data/seo.js'
 import { useSeo } from '../hooks/index.js'
@@ -27,8 +27,7 @@ export default function Explore() {
   }
 
   const list = useMemo(() => {
-    const needle = q.trim().toLowerCase()
-    return GAMES.filter((g) => (category === 'All' || g.category === category) && (!needle || `${g.title} ${g.tagline} ${g.category}`.toLowerCase().includes(needle))).sort(SORTS[sort][1])
+    return GAMES.filter((g) => (category === 'All' || g.category === category) && matchesQuery(g, q)).sort(SORTS[sort][1])
   }, [q, category, sort])
 
   return (

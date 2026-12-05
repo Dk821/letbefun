@@ -105,10 +105,23 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 .sr-only-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 input[type="range"] { accent-color: var(--game, var(--accent)); width: 100%; }
 
-.glow-bg { position: relative; isolation: isolate; }
-.glow-bg::before { content: ''; position: absolute; z-index: -1; top: -5rem; bottom: -2rem; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(55% 55% at 80% 25%, color-mix(in srgb, var(--violet) 24%, transparent), transparent 70%), radial-gradient(40% 45% at 8% 95%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 70%, transparent); }
+/* ---- animated hero background (motion lives in HeroBackground.jsx) ---- */
+:root { --hero-pink: #ec4899; --hero-blob: 26%; --hero-grid: 9%; --hero-tile: 14%; }
+.dark { --hero-pink: #d946ef; --hero-blob: 30%; --hero-grid: 8%; --hero-tile: 18%; }
+.hero-bg { position: absolute; z-index: -1; top: -5rem; bottom: -2rem; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent); }
+.hero-blob { position: absolute; border-radius: 999px; background: radial-gradient(closest-side, color-mix(in srgb, var(--blob) var(--hero-blob), transparent), transparent); }
+.hero-grid { position: absolute; inset: -1rem;
+  background-image: linear-gradient(color-mix(in srgb, var(--ink) var(--hero-grid), transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) var(--hero-grid), transparent) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: center;
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 45%, #000, transparent); mask-image: radial-gradient(60% 60% at 50% 45%, #000, transparent); }
+.hero-pixel { position: absolute; width: .45rem; height: .45rem; border-radius: 2px; background: var(--pixel); box-shadow: 0 0 12px var(--pixel); }
+.hero-tile { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 1.1rem;
+  color: color-mix(in srgb, var(--tile) 70%, var(--ink));
+  background: color-mix(in srgb, var(--tile) var(--hero-tile), var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--tile) 40%, transparent);
+  box-shadow: 0 14px 34px -14px var(--tile); }
+
 .hero-art { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
 .hero-float { animation: heroFloat 6s ease-in-out infinite; }
 @keyframes heroFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
@@ -145,7 +158,18 @@ input[type="range"] { accent-color: var(--game, var(--accent)); width: 100%; }
 .feat-share:hover { border-color: var(--game); }
 
 /* ---- section heading ---- */
-.section-bar { width: .35rem; border-radius: 999px; background: linear-gradient(to bottom, var(--violet), color-mix(in srgb, var(--violet) 30%, transparent)); }
+.spotlight-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .85rem; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--violet); background: color-mix(in srgb, var(--violet) 12%, transparent); border: 1px solid color-mix(in srgb, var(--violet) 30%, transparent); }
+.spotlight-word { background: linear-gradient(90deg, var(--violet), #d97706); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dark .spotlight-word { background-image: linear-gradient(90deg, var(--violet), var(--brand)); }
+.spotlight-search { display: flex; align-items: center; gap: .75rem; width: 100%; max-width: 36rem; margin-top: 1.75rem; padding: .4rem .4rem .4rem 1.1rem; border-radius: 999px;
+  background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 18px 40px -24px var(--violet); transition: border-color .2s ease, box-shadow .2s ease; }
+.spotlight-search:focus-within { border-color: var(--violet); box-shadow: 0 0 0 4px color-mix(in srgb, var(--violet) 20%, transparent); }
+.spotlight-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--ink); padding: .5rem 0; }
+.spotlight-tab { position: relative; flex-shrink: 0; white-space: nowrap; padding: .4rem .95rem; border-radius: 999px; font-size: .82rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: color .2s ease; }
+.spotlight-tab:hover { color: var(--ink); }
+.spotlight-tab[aria-pressed="true"] { color: var(--bg); }
+.spotlight-tab-bg { position: absolute; inset: 0; border-radius: inherit; background: var(--ink); }
 .title-accent { background: linear-gradient(90deg, var(--ink) 0 72%, var(--brand) 72%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .btn-outline-violet { border-color: color-mix(in srgb, var(--violet) 70%, transparent); }
 .btn-outline-violet:hover:not(:disabled) { border-color: var(--violet); box-shadow: 0 0 24px -6px var(--violet); }
