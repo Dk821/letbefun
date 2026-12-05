@@ -312,6 +312,17 @@ export const GAMES = [
       'Press Escape, P or the Pause button to pause. Unlocked stages and apples are saved on this device.',
     ],
   },
+  {
+    slug: 'i-know-your-age', folder: 'IKnowYourAge', title: 'I Know Your Age', emoji: '🎂', color: '#2fa880', category: 'Thought',
+    tagline: 'Your memories reveal your age!',
+    description: 'Answer questions about old gadgets, toys, music, television and early internet life, and get a playful guess at your generation and age range.',
+    minutes: 3, added: '2026-12-05', featured: false,
+    instructions: [
+      'Press Start, then pick how familiar each memory feels. Tap an answer or press 1 to 4.',
+      'Each quiz draws 11 questions at random, so no two rounds are quite the same.',
+      'At the end you get a generation and an approximate age range. It is for fun, not a real age check.',
+    ],
+  },
 ]
 
 export const getMeta = (slug) => GAMES.find((g) => g.slug === slug)

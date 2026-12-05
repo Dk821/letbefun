@@ -16,6 +16,7 @@ export const HOME_SUBHEADING = `free online games, from arcade classics to brain
 
 // Search-friendly <title> per game (the in-app headings keep the short names).
 const GAME_TITLES = {
+  'i-know-your-age': 'I Know Your Age: Free Nostalgia Age Guess Quiz',
   'infinite-craft': 'Element Alchemy: Free Element Combining Game',
   'password-challenge': 'Password Gauntlet: The Password Rules Game',
   'spend-the-fortune': 'Spend the Fortune: Spend $100 Billion Game',
@@ -56,6 +57,7 @@ const GAME_TITLES = {
 
 // Shorter search descriptions where tagline + description would run long.
 const GAME_DESCRIPTIONS = {
+  'i-know-your-age': 'Answer nostalgic questions about toys, gadgets, music and the early internet, and get a fun guess at your generation and age range. No sign-up.',
   'deep-sea': 'Scroll 11 km from sunlit shallows to the Challenger Deep. Meet 41 creatures and records, with live pressure, temperature and light readings.',
   'password-challenge': 'A password field with increasingly unreasonable rules. Type a password that satisfies every rule. Nothing you type ever leaves your device.',
   'trolley-dilemma': 'Eighteen fictional moral dilemmas. Pick a side, then see what your choices say about your leanings. Choices are saved only on this device.',
@@ -70,6 +72,7 @@ const GAME_DESCRIPTIONS = {
 
 // Extra search keywords for individual games.
 const GAME_KEYWORDS = {
+  'i-know-your-age': ['guess my age quiz', 'age guessing game', 'nostalgia quiz', 'generation quiz', 'which generation am i', 'memory age test'],
   'space-impact': ['space shooter game', 'retro arcade shooter', 'side scrolling shooter', 'spaceship game'],
   'brick-breaker': ['brick breaker game', 'breakout game', 'arkanoid style game', 'paddle and ball game'],
   'doodle-jump': ['doodle jump game', 'jumping game', 'endless jumper', 'platform jumping game', 'vertical jump game', 'mobile browser game'],
@@ -109,7 +112,7 @@ function page({ path, title, description, keywords = [], noindex = false, jsonLd
 export const PAGES = {
   home: page({
     path: '/',
-    title: `${GAMES.length} Free Online Games, No Download or Sign-Up | letbe.fun`,
+    title: `Free Online Games, No Download or Sign-Up | letbe.fun`,
     description: HOME_DESCRIPTION,
     keywords: ['mini games', 'puzzle games', 'arcade games', 'jumping games', 'maze games', 'fun websites', 'classic games online', 'strategy games', 'multiplayer games', 'games for kids and adults'],
     jsonLd: [
