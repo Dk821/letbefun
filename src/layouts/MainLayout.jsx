@@ -5,6 +5,7 @@ import { ArrowUp, Moon, Sun, Settings } from 'lucide-react'
 import { MotionConfig } from 'framer-motion'
 import { themeStore, useStore } from '../services/storage/index.js'
 import SuggestGame from '../components/SuggestGame.jsx'
+import Snowfall from '../components/Snowfall.jsx'
 
 function useApplyTheme() {
   const theme = useStore(themeStore)
@@ -37,6 +38,8 @@ export default function MainLayout() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {/* Seasonal snow on every page. To end it, remove this line. */}
+      <Snowfall />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-bg">
         Skip to content
       </a>
