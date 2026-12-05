@@ -7,12 +7,12 @@ export const SITE_NAME = 'letbe.fun'
 export const OG_IMAGE = `${SITE}/images/og.png`
 export const OG_IMAGE_ALT = 'letbe.fun logo with a smiling game controller'
 
-const HOME_DESCRIPTION = `Play ${GAMES.length} free arcade, puzzle and simulation games in your browser. No download and no sign-up, so you can pick a game and start right away.`
+const HOME_DESCRIPTION = `Play ${GAMES.length} free online games instantly: Tetris, Snake, 2048, Minesweeper and more arcade and puzzle games. No download or sign-up, on phone or PC.`
 
 // Homepage H1 and subheading, shared by Home.jsx and scripts/prerender.mjs.
 // The H1 is split so the app can style the highlighted word.
 export const HOME_H1 = { before: 'Tiny games for ', highlight: 'idle', after: ' minutes.' }
-export const HOME_SUBHEADING = `Play ${GAMES.length} free arcade, puzzle and simulation games in your browser. No download, no sign-up.`
+export const HOME_SUBHEADING = `free online games, from arcade classics to brain-teasing puzzles. Play instantly on phone or PC, with no download or sign-up.`
 
 // Search-friendly <title> per game (the in-app headings keep the short names).
 const GAME_TITLES = {
@@ -109,7 +109,7 @@ function page({ path, title, description, keywords = [], noindex = false, jsonLd
 export const PAGES = {
   home: page({
     path: '/',
-    title: `${GAMES.length} Free Browser Games to Play, No Download | letbe.fun`,
+    title: `${GAMES.length} Free Online Games, No Download or Sign-Up | letbe.fun`,
     description: HOME_DESCRIPTION,
     keywords: ['mini games', 'puzzle games', 'arcade games', 'jumping games', 'maze games', 'fun websites', 'classic games online', 'strategy games', 'multiplayer games', 'games for kids and adults'],
     jsonLd: [
